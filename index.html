@@ -17,6 +17,8 @@
 .food-photo-details p{margin:0}
 .food-open .food-photo-controls{display:flex;align-items:center;justify-content:center;gap:.6rem;color:white}
 .food-photo-controls button{font:inherit;cursor:pointer;border:1px solid #111;border-radius:.45rem;background:#ffe9a9;color:#111;min-width:44px;min-height:44px}
+
+.berlin-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}.berlin-cover{display:block;overflow:hidden;border:2px solid #111;border-radius:12px;color:inherit;text-decoration:none;background:#fffaf0}.berlin-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .25s}.berlin-cover:hover img{transform:scale(1.04)}.berlin-cover span{display:block;padding:.8rem;font-family:"Caveat Brush","Huninn",cursive;font-size:1.25rem;line-height:1.4;color:#111}.berlin-back{display:inline-block;margin-bottom:1rem;color:inherit}@media(max-width:720px){.berlin-covers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -68,11 +70,14 @@
 
 <section class="view" id="berlin">
 <h2 data-t="berlin"></h2>
-<div class="berlin-group"><h3 data-t="berlinFood"></h3><div class="grid" data-cat="berlinFood"></div></div>
-<div class="berlin-group"><h3 data-t="berlinSpots"></h3><div class="grid" data-cat="berlinSpots"></div></div>
-<div class="berlin-group"><h3 data-t="berlinNotes"></h3><div class="grid" data-cat="berlinNotes"></div></div>
-<p class="box" data-t="berlinPending"></p>
-</section>
+<div class="berlin-covers">
+<a class="berlin-cover" href="#berlinFood"><img src="berlincover-1.jpg" alt="" loading="lazy"><span data-zh="那些我吃過的豪食" data-en="All the Good Food I Ate"></span></a>
+<a class="berlin-cover" href="#berlinSpots"><img src="berlincover-2.jpg" alt="" loading="lazy"><span data-zh="那些我存在地圖上的點點" data-en="All the Pins on My Map"></span></a>
+<a class="berlin-cover" href="#berlinNotes"><img src="berlincover-3.jpg" alt="" loading="lazy"><span data-zh="那些我拍下來但捨不得刪掉的照片" data-en="Photos I Couldn't Bring Myself to Delete"></span></a>
+</div></section>
+<section class="view" id="berlinFood"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我吃過的豪食" data-en="All the Good Food I Ate"></h2><div class="grid" data-cat="berlinFood"></div></section>
+<section class="view" id="berlinSpots"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我存在地圖上的點點" data-en="All the Pins on My Map"></h2><div class="grid" data-cat="berlinSpots"></div><p class="box" data-t="berlinPending"></p></section>
+<section class="view" id="berlinNotes"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我拍下來但捨不得刪掉的照片" data-en="Photos I Couldn't Bring Myself to Delete"></h2><div class="grid" data-cat="berlinNotes"></div><p class="box" data-t="berlinPending"></p></section>
 
 <section class="view" id="photo"><h2 data-t="photo"></h2><div class="grid" data-cat="photo"></div></section>
 <section class="view" id="trip"><h2 data-t="trip"></h2><div class="grid" data-cat="trip"></div></section>
