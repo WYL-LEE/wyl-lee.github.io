@@ -9,6 +9,7 @@ const TEXT = {
  berlin:   {zh:"柏林", en:"Berlin"},
  berlinFood:{zh:"柏林好食",en:"Berlin Eats"},
  berlinSpots:{zh:"景點",en:"Places to Visit"},
+ berlinTips:{zh:"交換小知識",en:"Exchange Tips"},
  berlinNotes:{zh:"隨手記",en:"Everyday Notes"},
  berlinPending:{zh:"照片與故事整理中。",en:"Photos and stories coming soon."},
  photo:    {zh:"攝影",   en:"Photos"},
@@ -45,6 +46,7 @@ const ITEMS = {
  berlinFood:[],
  berlinSpots:[],
  berlinNotes:[],
+ berlinTips:[],
  photo:[
   {zh:"柏林電視塔",en:"Berlin TV Tower",tag:"Berlin",src:"",desc:{zh:"在這裡寫一兩句這張照片的故事。",en:"A sentence or two about this photo."}},
   {zh:"街角咖啡",en:"Corner café",tag:"Berlin",src:"",desc:{zh:"在這裡寫一兩句這張照片的故事。",en:"A sentence or two about this photo."}},
