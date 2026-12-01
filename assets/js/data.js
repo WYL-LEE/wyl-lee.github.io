@@ -23,7 +23,7 @@ const TEXT = {
 };
 
 /* 首頁翻牌正面的明信片照片（之後換成你的明信片）。留空就顯示一張範例明信片 */
-const POSTCARD_IMG = "";   // 例如 "images/decor/postcard.jpg"
+const POSTCARD_IMG = "images/decor/postcard.jpg";   // 例如 "images/decor/postcard.jpg"
 
 /* 跟著滑鼠的插圖（建議縮成 64～128px 寬的透明背景 PNG），留空就是黃色小花 */
 const CURSOR_IMG = "images/decor/draw-1.png";
