@@ -12,6 +12,9 @@ const TEXT = {
  exchange:{zh:"交換筆記",en:"Exchange Notes"},
  exchangePending:{zh:"交換筆記整理中。",en:"Exchange notes coming soon."},
  berlinNotes:{zh:"隨手記",en:"Everyday Notes"},
+ foodPrev:{zh:"← 上一張",en:"← Previous"},
+ foodNext:{zh:"下一張 →",en:"Next →"},
+ foodClose:{zh:"關閉",en:"Close"},
  berlinPending:{zh:"照片與故事整理中。",en:"Photos and stories coming soon."},
  photo:    {zh:"攝影",   en:"Photos"},
  trip:     {zh:"旅行",   en:"Trips"},
@@ -45,13 +48,13 @@ const FLOAT_IMGS = ["images/decor/draw-2.png", "images/decor/draw-3.png"];
    href：旅行卡片要連去的遊記頁面（可留空）。照片請先把 HEIC 轉成 JPG。 */
 const ITEMS = {
  berlinFood:[
-  {"zh":"咖哩香腸薯條","en":"Currywurst and fries","src":"images/berlin/food/berlinfood-1.jpeg"},
-  {"zh":"Döner","en":"Döner","src":"images/berlin/food/berlinfood-2.jpeg"},
-  {"zh":"炸物飯碗和拌麵","en":"Rice bowl with fried bites and noodles","src":"images/berlin/food/berlinfood-3.jpeg"},
-  {"zh":"咖哩烏龍麵配炸排","en":"Curry udon with a fried cutlet","src":"images/berlin/food/berlinfood-4.jpeg"},
-  {"zh":"鬆餅","en":"Pancakes","src":"images/berlin/food/berlinfood-5.jpeg"},
-  {"zh":"甜甜圈配咖啡","en":"Doughnut and coffee","src":"images/berlin/food/berlinfood-6.jpeg"},
-  {"zh":"開心果酥點","en":"Pistachio pastry","src":"images/berlin/food/berlinfood-7.jpeg"}
+  {"zh":"咖哩香腸薯條","en":"Currywurst and fries","src":"images/berlin/food/berlinfood-1.jpeg","desc":{"zh":"切片的咖哩香腸淋上醬汁，搭配加了美乃滋的薯條。","en":"Sliced currywurst with sauce and a side of fries with mayo."}},
+  {"zh":"Döner","en":"Döner","src":"images/berlin/food/berlinfood-2.jpeg","place":"Rüyam Gemüse Kebab","desc":{"zh":"柏林的土耳其烤肉很好吃!","en":"The Turkish kebab in Berlin is so good!"}},
+  {"zh":"炸物飯碗和拌麵","en":"Rice bowl with fried bites and noodles","src":"images/berlin/food/berlinfood-3.jpeg","desc":{"zh":"一碗是炸物配蔬菜和蛋，另一碗是拌麵，旁邊還有幾樣小菜。","en":"A rice bowl with fried bites, vegetables and egg, plus noodles and a few sides."}},
+  {"zh":"咖哩烏龍麵配炸排","en":"Curry udon with a fried cutlet","src":"images/berlin/food/berlinfood-4.jpeg","desc":{"zh":"粗粗的烏龍麵裹著咖哩醬，旁邊是一份切好的炸排。","en":"Thick udon noodles coated in curry sauce, with a sliced fried cutlet on the side."}},
+  {"zh":"鬆餅","en":"Pancakes","src":"images/berlin/food/berlinfood-5.jpeg","desc":{"zh":"鬆餅一層一層疊起來，盤底是滿滿的糖漿。","en":"A stack of pancakes sitting in a pool of syrup."}},
+  {"zh":"甜甜圈配咖啡","en":"Doughnut and coffee","src":"images/berlin/food/berlinfood-6.jpeg","desc":{"zh":"一顆圓圓的糖霜甜甜圈，配一杯有奶泡的咖啡。","en":"A round glazed doughnut with a cup of foamy coffee."}},
+  {"zh":"開心果酥點","en":"Pistachio pastry","src":"images/berlin/food/berlinfood-7.jpeg","desc":{"zh":"酥皮捲成一圈一圈，側邊還看得到整顆開心果。","en":"A spiral of flaky pastry with whole pistachios tucked into the side."}}
  ],
  berlinSpots:[],
  berlinNotes:[],

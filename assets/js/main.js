@@ -7,6 +7,7 @@ function ph(i){ // 彩色塗鴉佔位圖
  return `<svg viewBox="0 0 120 90" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="120" height="90" fill="${c}"/><path d="${d}" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><circle cx="${30+i*13%60}" cy="${22+i*7%20}" r="9" fill="#fff" stroke="#111" stroke-width="3"/></svg>`;
 }
 const esc=s=>String(s||"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const FOOD_COLORS = ["#ff933e", "#ffcb56", "#ffe9a9", "#73a5ca"];
 let foodPhotoIndex = -1;
 let foodTouchStart;
 
@@ -14,6 +15,16 @@ function showPhoto(src, alt){
  const image = $("#lb img");
  image.src = src;
  image.alt = alt;
+ const food = ITEMS.berlinFood[foodPhotoIndex];
+ $("#lb").classList.toggle("food-open", Boolean(food));
+ if(food){
+  const title = $("#food-photo-title");
+  title.textContent = food[lang];
+  title.style.backgroundColor = FOOD_COLORS[foodPhotoIndex % FOOD_COLORS.length];
+  $("#food-photo-place").textContent = "📍 " + (food.place || (lang === "zh" ? "柏林" : "Berlin"));
+  $("#food-photo-description").textContent = food.desc[lang];
+  $("#food-photo-count").textContent = (foodPhotoIndex + 1) + " / " + ITEMS.berlinFood.length;
+ }
  $("#lb").classList.add("on");
 }
 
@@ -31,7 +42,7 @@ function build(){
    const d=it.desc||{}, hd=it.head||{};
    return `<div class="card" tabindex="0" data-src="${esc(it.src)}" data-href="${esc(it.href)}">
 <div class="face"><div class="thumb">${t}</div>
-<div class="bar"><i class="dot" style="background:${COLORS[i%COLORS.length]}"></i><span class="ct" data-zh="${esc(it.zh)}" data-en="${esc(it.en)}"></span><span class="tag">${esc(it.tag)}</span></div></div>
+<div class="bar"><i class="dot" style="background:${COLORS[i%COLORS.length]}"></i><span class="ct"${g.dataset.cat === "berlinFood" ? ` style="background:${FOOD_COLORS[i % FOOD_COLORS.length]}"` : ""} data-zh="${esc(it.zh)}" data-en="${esc(it.en)}"></span><span class="tag">${esc(it.tag)}</span></div></div>
 <div class="panel"><b class="pt" data-zh="${esc(hd.zh)}" data-en="${esc(hd.en)}"></b><span class="pd" data-zh="${esc(d.zh)}" data-en="${esc(d.en)}"></span></div></div>`;
   }).join("");
  });
@@ -102,7 +113,12 @@ addEventListener("keydown", e => {
   stepFoodPhoto(e.key === "ArrowRight" ? 1 : -1);
  }
 });
-$("#lb").onclick=()=>$("#lb").classList.remove("on");
+$("#food-prev").onclick = () => stepFoodPhoto(-1);
+$("#food-next").onclick = () => stepFoodPhoto(1);
+$("#food-close").onclick = () => $("#lb").classList.remove("on");
+$("#lb").onclick = e => {
+ if(e.target === $("#lb") || foodPhotoIndex < 0) $("#lb").classList.remove("on");
+};
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.remove("on");menu(false)}});
 addEventListener("hashchange",route);
 $$("#menu a,.logo").forEach(a=>a.addEventListener("click",()=>{if(a.getAttribute("href")===(location.hash||"#home"))menu(false)}));
