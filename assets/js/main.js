@@ -7,6 +7,23 @@ function ph(i){ // 彩色塗鴉佔位圖
  return `<svg viewBox="0 0 120 90" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="120" height="90" fill="${c}"/><path d="${d}" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><circle cx="${30+i*13%60}" cy="${22+i*7%20}" r="9" fill="#fff" stroke="#111" stroke-width="3"/></svg>`;
 }
 const esc=s=>String(s||"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+let foodPhotoIndex = -1;
+let foodTouchStart;
+
+function showPhoto(src, alt){
+ const image = $("#lb img");
+ image.src = src;
+ image.alt = alt;
+ $("#lb").classList.add("on");
+}
+
+function stepFoodPhoto(direction){
+ const photos = ITEMS.berlinFood;
+ foodPhotoIndex = (foodPhotoIndex + direction + photos.length) % photos.length;
+ const photo = photos[foodPhotoIndex];
+ showPhoto(photo.src, photo[lang]);
+}
+
 function build(){
  $$(".grid").forEach(g=>{
   g.innerHTML=ITEMS[g.dataset.cat].map((it,i)=>{
@@ -21,7 +38,10 @@ function build(){
  $$(".card").forEach(c=>{
   const go=()=>{
    if(c.dataset.href) location.href=c.dataset.href;
-   else if(c.dataset.src){ $("#lb img").src=c.dataset.src; $("#lb").classList.add("on"); }
+   else if(c.dataset.src){
+    foodPhotoIndex = ITEMS.berlinFood.findIndex(photo => photo.src === c.dataset.src);
+    showPhoto(c.dataset.src, $(".ct", c).textContent);
+   }
   };
   c.onclick=go;
   c.onkeydown=e=>{if(e.key==="Enter")go()};
@@ -65,6 +85,23 @@ $("#yr").textContent=new Date().getFullYear();
 // 事件
 $("#burger").onclick=()=>menu(!$("#menu").classList.contains("open"));
 $("#lang").onclick=()=>setLang(lang==="zh"?"en":"zh");
+$("#lb").addEventListener("touchstart", e => {
+ foodTouchStart = e.changedTouches[0].clientX;
+}, {passive:true});
+$("#lb").addEventListener("touchend", e => {
+ const delta = e.changedTouches[0].clientX - foodTouchStart;
+ if(foodPhotoIndex >= 0 && Math.abs(delta) > 45){
+  e.preventDefault();
+  stepFoodPhoto(delta < 0 ? 1 : -1);
+ }
+}, {passive:false});
+addEventListener("keydown", e => {
+ if(foodPhotoIndex < 0 || !$("#lb").classList.contains("on")) return;
+ if(e.key === "ArrowLeft" || e.key === "ArrowRight"){
+  e.preventDefault();
+  stepFoodPhoto(e.key === "ArrowRight" ? 1 : -1);
+ }
+});
 $("#lb").onclick=()=>$("#lb").classList.remove("on");
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.remove("on");menu(false)}});
 addEventListener("hashchange",route);

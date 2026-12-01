@@ -44,7 +44,15 @@ const FLOAT_IMGS = ["images/decor/draw-2.png", "images/decor/draw-3.png"];
    src：圖片路徑，例如 "images/photo/berlin-1.jpg"，留空會顯示彩色佔位圖
    href：旅行卡片要連去的遊記頁面（可留空）。照片請先把 HEIC 轉成 JPG。 */
 const ITEMS = {
- berlinFood:[],
+ berlinFood:[
+  {"zh":"咖哩香腸薯條","en":"Currywurst and fries","src":"images/berlin/food/berlinfood-1.jpeg"},
+  {"zh":"Döner","en":"Döner","src":"images/berlin/food/berlinfood-2.jpeg"},
+  {"zh":"炸物飯碗和拌麵","en":"Rice bowl with fried bites and noodles","src":"images/berlin/food/berlinfood-3.jpeg"},
+  {"zh":"咖哩烏龍麵配炸排","en":"Curry udon with a fried cutlet","src":"images/berlin/food/berlinfood-4.jpeg"},
+  {"zh":"鬆餅","en":"Pancakes","src":"images/berlin/food/berlinfood-5.jpeg"},
+  {"zh":"甜甜圈配咖啡","en":"Doughnut and coffee","src":"images/berlin/food/berlinfood-6.jpeg"},
+  {"zh":"開心果酥點","en":"Pistachio pastry","src":"images/berlin/food/berlinfood-7.jpeg"}
+ ],
  berlinSpots:[],
  berlinNotes:[],
  exchange:[],
