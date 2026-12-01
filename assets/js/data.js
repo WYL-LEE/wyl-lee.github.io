@@ -6,6 +6,11 @@ const SITE_TITLE = "Somewhere in Berlin";
 const TEXT = {
  home:     {zh:"首頁",   en:"Home"},
  about:    {zh:"關於我", en:"About"},
+ berlin:   {zh:"柏林", en:"Berlin"},
+ berlinFood:{zh:"柏林好食",en:"Berlin Eats"},
+ berlinSpots:{zh:"景點",en:"Places to Visit"},
+ berlinNotes:{zh:"隨手記",en:"Everyday Notes"},
+ berlinPending:{zh:"照片與故事整理中。",en:"Photos and stories coming soon."},
  photo:    {zh:"攝影",   en:"Photos"},
  trip:     {zh:"旅行",   en:"Trips"},
  art:      {zh:"插圖",   en:"Drawings"},
@@ -37,6 +42,9 @@ const FLOAT_IMGS = ["images/decor/draw-2.png", "images/decor/draw-3.png"];
    src：圖片路徑，例如 "images/photo/berlin-1.jpg"，留空會顯示彩色佔位圖
    href：旅行卡片要連去的遊記頁面（可留空）。照片請先把 HEIC 轉成 JPG。 */
 const ITEMS = {
+ berlinFood:[],
+ berlinSpots:[],
+ berlinNotes:[],
  photo:[
   {zh:"柏林電視塔",en:"Berlin TV Tower",tag:"Berlin",src:"",desc:{zh:"在這裡寫一兩句這張照片的故事。",en:"A sentence or two about this photo."}},
   {zh:"街角咖啡",en:"Corner café",tag:"Berlin",src:"",desc:{zh:"在這裡寫一兩句這張照片的故事。",en:"A sentence or two about this photo."}},
