@@ -18,8 +18,8 @@ const TEXT = {
             en:"Hi, I'm Yingying — an arts management student on exchange in Berlin (2025–2026). This is where I keep my photos, travel notes and drawings."},
  flipHint: {zh:"👆 點一下明信片翻面", en:"👆 Tap the postcard to flip"},
  /* 翻牌背面的長段落介紹：把你的文字貼在引號裡，想分段就空一行 */
- intro:    {zh:"\n\n嗨，我是倇瑩，藝術管理背景，2025–2026 在柏林交換。這張明信片的背面，我想寫下這一年的故事：為什麼出發、遇見了什麼、帶回來什麼。\n\n想分段的話，在兩段中間空一行就可以。",
-            en:"(Paste your long introduction here.)\n\nHi, I'm Yingying, an arts management student on exchange in Berlin (2025–2026). On the back of this postcard I want to tell the story of this year.\n\nLeave an empty line between paragraphs."}
+ intro:    {zh:"這是柏林＿大概是柏林的佔據了很多生活樣貌的一個片段\n\n我給這座城市一個亂七八糟的形狀\n煙、啤酒、夜店好像是這座城市的形象\n\nBerlin is a dirty and sexy city.\n\n但是在這巨大的城市中生活，我很喜歡！",
+            en:"This is Berlin — perhaps a glimpse of the city that filled so much of my everyday life.\n\nI give this city a messy shape.\nSmoke, beer and nightclubs seem to define its image.\n\nBerlin is a dirty and sexy city.\n\nBut I love living in this enormous city!"}
 };
 
 /* 首頁翻牌正面的明信片照片（之後換成你的明信片）。留空就顯示一張範例明信片 */
