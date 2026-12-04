@@ -1,8 +1,8 @@
 [
   {
-    "zh": "布拉格",
+    "zh": "捷克・布拉格",
     "en": "Prague",
-    "tag": "2025.10",
+    "tag": "2025-10",
     "src": "images/trip/cover/praugecover1.jpg",
     "href": "trips/prague.html",
     "head": {
@@ -12,20 +12,259 @@
     "desc": {
       "zh": "查理大橋、天文鐘、卡夫卡博物館，還有一家超級漂亮的木偶店。",
       "en": "Charles Bridge, the astronomical clock, the Kafka Museum, and a gorgeous puppet shop."
-    }
+    },
+    "id": "prague",
+    "start": "2025-10-06",
+    "end": "2025-10-08"
   },
   {
-    "zh": "伯明罕",
+    "zh": "英國・伯明罕",
     "en": "Birmingham",
-    "href": "trips/article.html?post=birmingham"
+    "href": "trips/article.html?post=birmingham",
+    "id": "birmingham",
+    "start": "2025-10-16",
+    "end": "2025-10-19",
+    "tag": "2025-10",
+    "src": "images/trip/cover/birmingham.jpg"
   },
   {
-    "zh": "倫敦",
+    "zh": "英國・倫敦",
     "en": "London",
-    "href": "trips/article.html?post=london"
+    "href": "trips/article.html?post=london",
+    "id": "london",
+    "start": "2025-11-14",
+    "end": "2025-11-17",
+    "tag": "2025-11",
+    "src": "images/trip/cover/london.jpg"
   },
   {
-    "zh": "柏林週末",
-    "en": "Berlin weekends"
+    "id": "cologne-dusseldorf",
+    "start": "2025-11-20",
+    "end": "2025-11-24",
+    "zh": "科隆與杜塞道夫",
+    "en": "Cologne & Düsseldorf",
+    "tag": "2025-11",
+    "src": "images/trip/cover/cologne-dusseldorf.jpg",
+    "href": "trips/article.html?post=cologne-dusseldorf"
+  },
+  {
+    "id": "leipzig",
+    "start": "2025-11-28",
+    "end": "2025-11-28",
+    "zh": "萊比錫聖誕市集",
+    "en": "Leipzig Christmas market",
+    "tag": "2025-11",
+    "src": "images/trip/cover/leipzig.jpg",
+    "href": "trips/article.html?post=leipzig"
+  },
+  {
+    "id": "poznan-gdansk",
+    "start": "2025-12-02",
+    "end": "2025-12-04",
+    "zh": "波茲南與格但斯克",
+    "en": "Poznań & Gdańsk",
+    "tag": "2025-12",
+    "src": "images/trip/cover/poznan-gdansk.jpg",
+    "href": "trips/article.html?post=poznan-gdansk"
+  },
+  {
+    "id": "hanover-celle-christmas",
+    "start": "2025-12-13",
+    "end": "2025-12-13",
+    "zh": "漢諾威與策勒聖誕市集",
+    "en": "Hanover & Celle Christmas markets",
+    "tag": "2025-12",
+    "src": "images/trip/cover/hanover-celle-christmas.jpg",
+    "href": "trips/article.html?post=hanover-celle-christmas"
+  },
+  {
+    "id": "dresden",
+    "start": "2025-12-15",
+    "end": "2025-12-15",
+    "zh": "德勒斯頓聖誕市集",
+    "en": "Dresden Christmas market",
+    "tag": "2025-12",
+    "src": "images/trip/cover/dresden.jpg",
+    "href": "trips/article.html?post=dresden"
+  },
+  {
+    "id": "new-year",
+    "start": "2025-12-19",
+    "end": "2026-01-02",
+    "zh": "瑞士、法國與英國跨年旅行",
+    "en": "New Year in Switzerland, France & UK",
+    "tag": "2025-12",
+    "src": "images/trip/cover/new-year.jpg",
+    "href": "trips/article.html?post=new-year"
+  },
+  {
+    "id": "austria-munich",
+    "start": "2026-01-02",
+    "end": "2026-01-06",
+    "zh": "奧地利與慕尼黑",
+    "en": "Austria & Munich",
+    "tag": "2026-01",
+    "src": "images/trip/cover/austria-munich.jpg",
+    "href": "trips/article.html?post=austria-munich"
+  },
+  {
+    "id": "portugal",
+    "start": "2026-01-22",
+    "end": "2026-01-26",
+    "zh": "葡萄牙・里斯本與波多",
+    "en": "Lisbon & Porto",
+    "tag": "2026-01",
+    "src": "images/trip/cover/portugal.jpg",
+    "href": "trips/article.html?post=portugal"
+  },
+  {
+    "id": "austria-slovakia",
+    "start": "2026-02-09",
+    "end": "2026-02-12",
+    "zh": "奧地利與斯洛伐克",
+    "en": "Austria & Slovakia",
+    "tag": "2026-02",
+    "src": "images/trip/cover/austria-slovakia.jpg",
+    "href": "trips/article.html?post=austria-slovakia"
+  },
+  {
+    "id": "germany-carnival",
+    "start": "2026-02-13",
+    "end": "2026-02-15",
+    "zh": "紐倫堡、諾德林根、法蘭克福與狂歡節",
+    "en": "Nuremberg, Nördlingen, Frankfurt & carnival",
+    "tag": "2026-02",
+    "src": "images/trip/cover/germany-carnival.jpg",
+    "href": "trips/article.html?post=germany-carnival"
+  },
+  {
+    "id": "skiing",
+    "start": "2026-02-20",
+    "end": "2026-02-28",
+    "zh": "在奧地利畢生難忘的滑雪",
+    "en": "Unforgettable skiing in Austria",
+    "tag": "2026-02",
+    "src": "images/trip/cover/skiing.jpg",
+    "href": "trips/article.html?post=skiing"
+  },
+  {
+    "id": "north-germany",
+    "start": "2026-03-05",
+    "end": "2026-03-09",
+    "zh": "漢諾威、策勒、不來梅與漢堡",
+    "en": "Hanover, Celle, Bremen & Hamburg",
+    "tag": "2026-03",
+    "src": "images/trip/cover/north-germany.jpg",
+    "href": "trips/article.html?post=north-germany"
+  },
+  {
+    "id": "ireland",
+    "start": "2026-03-15",
+    "end": "2026-03-19",
+    "zh": "愛爾蘭",
+    "en": "Ireland",
+    "tag": "2026-03",
+    "src": "images/trip/cover/ireland.jpg",
+    "href": "trips/article.html?post=ireland"
+  },
+  {
+    "id": "croatia",
+    "start": "2026-04-01",
+    "end": "2026-04-08",
+    "zh": "克羅埃西亞",
+    "en": "Croatia",
+    "tag": "2026-04",
+    "src": "images/trip/cover/croatia.jpg",
+    "href": "trips/article.html?post=croatia"
+  },
+  {
+    "id": "italy",
+    "start": "2026-04-09",
+    "end": "2026-04-18",
+    "zh": "義大利",
+    "en": "Italy",
+    "tag": "2026-04",
+    "src": "images/trip/cover/italy.jpg",
+    "href": "trips/article.html?post=italy"
+  },
+  {
+    "id": "south-france",
+    "start": "2026-05-08",
+    "end": "2026-05-12",
+    "zh": "尼斯、馬賽、芒通與摩納哥",
+    "en": "Nice, Marseille, Menton & Monaco",
+    "tag": "2026-05",
+    "src": "images/trip/cover/south-france.jpg",
+    "href": "trips/article.html?post=south-france"
+  },
+  {
+    "id": "tallinn-helsinki",
+    "start": "2026-05-15",
+    "end": "2026-05-19",
+    "zh": "塔林與赫爾辛基",
+    "en": "Tallinn & Helsinki",
+    "tag": "2026-05",
+    "src": "images/trip/cover/tallinn-helsinki.jpg",
+    "href": "trips/article.html?post=tallinn-helsinki"
+  },
+  {
+    "id": "spain",
+    "start": "2026-05-27",
+    "end": "2026-06-03",
+    "zh": "西班牙",
+    "en": "Spain",
+    "tag": "2026-05",
+    "src": "images/trip/cover/spain.jpg",
+    "href": "trips/article.html?post=spain"
+  },
+  {
+    "id": "potsdam",
+    "start": "2026-06-12",
+    "end": "2026-06-12",
+    "zh": "波茲坦一日遊",
+    "en": "Potsdam day trip",
+    "tag": "2026-06",
+    "src": "images/trip/cover/potsdam.jpg",
+    "href": "trips/article.html?post=potsdam"
+  },
+  {
+    "id": "nordic",
+    "start": "2026-06-22",
+    "end": "2026-06-29",
+    "zh": "北歐・哥本哈根、挪威與瑞典",
+    "en": "Copenhagen, Norway & Sweden",
+    "tag": "2026-06",
+    "src": "images/trip/cover/nordic.jpg",
+    "href": "trips/article.html?post=nordic"
+  },
+  {
+    "id": "poland",
+    "start": "2026-07-20",
+    "end": "2026-07-24",
+    "zh": "弗羅茨瓦夫與克拉科夫",
+    "en": "Wrocław & Kraków",
+    "tag": "2026-07",
+    "src": "images/trip/cover/poland.jpg",
+    "href": "trips/article.html?post=poland"
+  },
+  {
+    "id": "benelux",
+    "start": "2026-07-28",
+    "end": "2026-08-05",
+    "zh": "荷蘭、比利時、盧森堡與海德堡",
+    "en": "Benelux & Heidelberg",
+    "tag": "2026-07",
+    "src": "images/trip/cover/benelux.jpg",
+    "href": "trips/article.html?post=benelux"
+  },
+  {
+    "id": "saxon-switzerland",
+    "start": "2026-08-23",
+    "end": "2026-08-23",
+    "zh": "薩克森小瑞士國家公園",
+    "en": "Saxon Switzerland",
+    "tag": "2026-08",
+    "src": "images/trip/cover/saxon-switzerland.jpg",
+    "href": "trips/article.html?post=saxon-switzerland"
   }
 ]
