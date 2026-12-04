@@ -99,3 +99,7 @@ footer{text-align:center;padding:1rem;font-family:"Caveat Brush",cursive;font-si
 @media (hover:hover){html.custom-cursor,html.custom-cursor *{cursor:none!important}}
 @media (hover:none){#flower{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Dark brown text on cream surfaces only */
+.face,.box,.quick a,.hint,.lang,.post p:not(.jump),.jump a{color:#493528}
+.quick a:hover,.jump a:hover{color:var(--ink)}
