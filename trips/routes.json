@@ -202,14 +202,21 @@
     "confirmed": false,
     "stops": [
       {
+        "name": "London",
+        "lat": 51.5074,
+        "lng": -0.1278
+      },
+      {
         "name": "Munich",
         "lat": 48.1351,
         "lng": 11.582
       }
     ],
     "origin": {
-      "name": "英國",
-      "en": "United Kingdom"
+      "name": "倫敦",
+      "en": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
     }
   },
   "portugal": {
@@ -258,6 +265,11 @@
     "confirmed": false,
     "stops": [
       {
+        "name": "Vienna",
+        "lat": 48.2082,
+        "lng": 16.3738
+      },
+      {
         "name": "Nuremberg",
         "lat": 49.4521,
         "lng": 11.0767
@@ -274,8 +286,10 @@
       }
     ],
     "origin": {
-      "name": "奧地利",
-      "en": "Austria"
+      "name": "維也納",
+      "en": "Vienna",
+      "lat": 48.2082,
+      "lng": 16.3738
     }
   },
   "skiing": {
