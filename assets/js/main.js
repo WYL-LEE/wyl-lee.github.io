@@ -47,7 +47,7 @@ ${g.dataset.cat === "berlinFood" ? "" : `<div class="bar"><i class="dot" style="
    if(c.dataset.href) location.href=c.dataset.href;
    else if(c.dataset.src){
     foodPhotoIndex = ITEMS.berlinFood.findIndex(photo => photo.src === c.dataset.src);
-    showPhoto(c.dataset.src, $(".ct", c)?.textContent ?? ITEMS.berlinFood[foodPhotoIndex]?.[lang] || "");
+    showPhoto(c.dataset.src, ($(".ct", c)?.textContent ?? ITEMS.berlinFood[foodPhotoIndex]?.[lang]) || "");
    }
   };
   c.onclick=go;
