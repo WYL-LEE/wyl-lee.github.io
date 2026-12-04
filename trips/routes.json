@@ -579,5 +579,21 @@
       "lat": 52.52,
       "lng": 13.405
     }
+  },
+  "berlin-christmas": {
+    "confirmed": false,
+    "origin": {
+      "name": "柏林",
+      "en": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "stops": [
+      {
+        "name": "Berlin",
+        "lat": 52.52,
+        "lng": 13.405
+      }
+    ]
   }
 }
