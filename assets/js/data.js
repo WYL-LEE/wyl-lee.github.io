@@ -58,6 +58,9 @@ const ITEMS = {
  ],
  berlinSpots:[],
  berlinNotes:[],
+ berlinFestivals:[],
+ berlinCorners:[],
+ berlinFriends:[],
  exchange:[],
  photo:[
   {zh:"柏林電視塔",en:"Berlin TV Tower",tag:"Berlin",src:"",desc:{zh:"在這裡寫一兩句這張照片的故事。",en:"A sentence or two about this photo."}},
