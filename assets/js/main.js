@@ -47,7 +47,7 @@ ${g.dataset.cat === "berlinFood" ? "" : `<div class="bar"><i class="dot" style="
    if(c.dataset.href) location.href=c.dataset.href;
    else if(c.dataset.src){
     foodPhotoIndex = ITEMS.berlinFood.findIndex(photo => photo.src === c.dataset.src);
-    showPhoto(c.dataset.src, $(".ct", c)?.textContent ?? ITEMS.berlinFood[foodPhotoIndex][lang]);
+    showPhoto(c.dataset.src, $(".ct", c)?.textContent ?? ITEMS.berlinFood[foodPhotoIndex]?.[lang] || "");
    }
   };
   c.onclick=go;
@@ -151,5 +151,7 @@ const flip=$("#flip");
 flip.onclick=()=>flip.classList.toggle("on");
 flip.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip.classList.toggle("on")}};
 
-build(); postcard(); setLang("zh"); route();
+ITEMS.art=[];build(); postcard(); setLang("zh"); route();
+Promise.all(Object.entries({berlinSpots:"berlin/spots.json",berlinNotes:"berlin/notes.json",photo:"content/photo.json",art:"content/art.json"}).map(async([k,p])=>{try{const r=await fetch(p);if(r.ok){const a=await r.json();if(Array.isArray(a))ITEMS[k]=a;}}catch{}})).then(()=>{build();setLang(lang);for(const k of ["berlinSpots","berlinNotes"])document.querySelector("#"+k+" .box").hidden=ITEMS[k].length>0;});
+function aboutContent(){const l=lang;fetch(l==="zh"?"content/about.md":"content/about.en.md").then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>{if(lang===l)document.querySelector("#about p").textContent=s;}).catch(()=>{});}aboutContent();$("#lang").addEventListener("click",aboutContent);
 fetch("trips/index.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(a=>{if(Array.isArray(a)){ITEMS.trip=a;build();setLang(lang);}}).catch(()=>{});
