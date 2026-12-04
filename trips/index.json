@@ -15,7 +15,8 @@
     },
     "id": "prague",
     "start": "2025-10-06",
-    "end": "2025-10-08"
+    "end": "2025-10-08",
+    "category": "travel"
   },
   {
     "zh": "英國・伯明罕",
@@ -25,7 +26,8 @@
     "start": "2025-10-16",
     "end": "2025-10-19",
     "tag": "2025-10",
-    "src": "images/trip/cover/birmingham.jpg"
+    "src": "images/trip/cover/birmingham.jpg",
+    "category": "travel"
   },
   {
     "zh": "英國・倫敦",
@@ -35,7 +37,8 @@
     "start": "2025-11-14",
     "end": "2025-11-17",
     "tag": "2025-11",
-    "src": "images/trip/cover/london.jpg"
+    "src": "images/trip/cover/london.jpg",
+    "category": "travel"
   },
   {
     "id": "cologne-dusseldorf",
@@ -45,7 +48,8 @@
     "en": "Cologne & Düsseldorf",
     "tag": "2025-11",
     "src": "images/trip/cover/cologne-dusseldorf.jpg",
-    "href": "trips/article.html?post=cologne-dusseldorf"
+    "href": "trips/article.html?post=cologne-dusseldorf",
+    "category": "travel"
   },
   {
     "id": "leipzig",
@@ -55,7 +59,8 @@
     "en": "Leipzig Christmas market",
     "tag": "2025-11",
     "src": "images/trip/cover/leipzig.jpg",
-    "href": "trips/article.html?post=leipzig"
+    "href": "trips/article.html?post=leipzig",
+    "category": "christmas"
   },
   {
     "id": "poznan-gdansk",
@@ -65,7 +70,8 @@
     "en": "Poznań & Gdańsk",
     "tag": "2025-12",
     "src": "images/trip/cover/poznan-gdansk.jpg",
-    "href": "trips/article.html?post=poznan-gdansk"
+    "href": "trips/article.html?post=poznan-gdansk",
+    "category": "travel"
   },
   {
     "id": "hanover-celle-christmas",
@@ -75,7 +81,8 @@
     "en": "Hanover & Celle Christmas markets",
     "tag": "2025-12",
     "src": "images/trip/cover/hanover-celle-christmas.jpg",
-    "href": "trips/article.html?post=hanover-celle-christmas"
+    "href": "trips/article.html?post=hanover-celle-christmas",
+    "category": "christmas"
   },
   {
     "id": "dresden",
@@ -85,7 +92,8 @@
     "en": "Dresden Christmas market",
     "tag": "2025-12",
     "src": "images/trip/cover/dresden.jpg",
-    "href": "trips/article.html?post=dresden"
+    "href": "trips/article.html?post=dresden",
+    "category": "christmas"
   },
   {
     "id": "new-year",
@@ -95,7 +103,8 @@
     "en": "New Year in Switzerland, France & UK",
     "tag": "2025-12",
     "src": "images/trip/cover/new-year.jpg",
-    "href": "trips/article.html?post=new-year"
+    "href": "trips/article.html?post=new-year",
+    "category": "travel"
   },
   {
     "id": "austria-munich",
@@ -105,7 +114,8 @@
     "en": "Austria & Munich",
     "tag": "2026-01",
     "src": "images/trip/cover/austria-munich.jpg",
-    "href": "trips/article.html?post=austria-munich"
+    "href": "trips/article.html?post=austria-munich",
+    "category": "travel"
   },
   {
     "id": "portugal",
@@ -115,7 +125,8 @@
     "en": "Lisbon & Porto",
     "tag": "2026-01",
     "src": "images/trip/cover/portugal.jpg",
-    "href": "trips/article.html?post=portugal"
+    "href": "trips/article.html?post=portugal",
+    "category": "travel"
   },
   {
     "id": "austria-slovakia",
@@ -125,7 +136,8 @@
     "en": "Austria & Slovakia",
     "tag": "2026-02",
     "src": "images/trip/cover/austria-slovakia.jpg",
-    "href": "trips/article.html?post=austria-slovakia"
+    "href": "trips/article.html?post=austria-slovakia",
+    "category": "travel"
   },
   {
     "id": "germany-carnival",
@@ -135,7 +147,8 @@
     "en": "Nuremberg, Nördlingen, Frankfurt & carnival",
     "tag": "2026-02",
     "src": "images/trip/cover/germany-carnival.jpg",
-    "href": "trips/article.html?post=germany-carnival"
+    "href": "trips/article.html?post=germany-carnival",
+    "category": "travel"
   },
   {
     "id": "skiing",
@@ -145,7 +158,8 @@
     "en": "Unforgettable skiing in Austria",
     "tag": "2026-02",
     "src": "images/trip/cover/skiing.jpg",
-    "href": "trips/article.html?post=skiing"
+    "href": "trips/article.html?post=skiing",
+    "category": "travel"
   },
   {
     "id": "north-germany",
@@ -155,7 +169,8 @@
     "en": "Hanover, Celle, Bremen & Hamburg",
     "tag": "2026-03",
     "src": "images/trip/cover/north-germany.jpg",
-    "href": "trips/article.html?post=north-germany"
+    "href": "trips/article.html?post=north-germany",
+    "category": "travel"
   },
   {
     "id": "ireland",
@@ -165,7 +180,8 @@
     "en": "Ireland",
     "tag": "2026-03",
     "src": "images/trip/cover/ireland.jpg",
-    "href": "trips/article.html?post=ireland"
+    "href": "trips/article.html?post=ireland",
+    "category": "travel"
   },
   {
     "id": "croatia",
@@ -175,7 +191,8 @@
     "en": "Croatia",
     "tag": "2026-04",
     "src": "images/trip/cover/croatia.jpg",
-    "href": "trips/article.html?post=croatia"
+    "href": "trips/article.html?post=croatia",
+    "category": "travel"
   },
   {
     "id": "italy",
@@ -185,7 +202,8 @@
     "en": "Italy",
     "tag": "2026-04",
     "src": "images/trip/cover/italy.jpg",
-    "href": "trips/article.html?post=italy"
+    "href": "trips/article.html?post=italy",
+    "category": "travel"
   },
   {
     "id": "south-france",
@@ -195,7 +213,8 @@
     "en": "Nice, Marseille, Menton & Monaco",
     "tag": "2026-05",
     "src": "images/trip/cover/south-france.jpg",
-    "href": "trips/article.html?post=south-france"
+    "href": "trips/article.html?post=south-france",
+    "category": "travel"
   },
   {
     "id": "tallinn-helsinki",
@@ -205,7 +224,8 @@
     "en": "Tallinn & Helsinki",
     "tag": "2026-05",
     "src": "images/trip/cover/tallinn-helsinki.jpg",
-    "href": "trips/article.html?post=tallinn-helsinki"
+    "href": "trips/article.html?post=tallinn-helsinki",
+    "category": "travel"
   },
   {
     "id": "spain",
@@ -215,7 +235,8 @@
     "en": "Spain",
     "tag": "2026-05",
     "src": "images/trip/cover/spain.jpg",
-    "href": "trips/article.html?post=spain"
+    "href": "trips/article.html?post=spain",
+    "category": "travel"
   },
   {
     "id": "potsdam",
@@ -225,7 +246,8 @@
     "en": "Potsdam day trip",
     "tag": "2026-06",
     "src": "images/trip/cover/potsdam.jpg",
-    "href": "trips/article.html?post=potsdam"
+    "href": "trips/article.html?post=potsdam",
+    "category": "travel"
   },
   {
     "id": "nordic",
@@ -235,7 +257,8 @@
     "en": "Copenhagen, Norway & Sweden",
     "tag": "2026-06",
     "src": "images/trip/cover/nordic.jpg",
-    "href": "trips/article.html?post=nordic"
+    "href": "trips/article.html?post=nordic",
+    "category": "travel"
   },
   {
     "id": "poland",
@@ -245,7 +268,8 @@
     "en": "Wrocław & Kraków",
     "tag": "2026-07",
     "src": "images/trip/cover/poland.jpg",
-    "href": "trips/article.html?post=poland"
+    "href": "trips/article.html?post=poland",
+    "category": "travel"
   },
   {
     "id": "benelux",
@@ -255,7 +279,8 @@
     "en": "Benelux & Heidelberg",
     "tag": "2026-07",
     "src": "images/trip/cover/benelux.jpg",
-    "href": "trips/article.html?post=benelux"
+    "href": "trips/article.html?post=benelux",
+    "category": "travel"
   },
   {
     "id": "saxon-switzerland",
@@ -265,6 +290,18 @@
     "en": "Saxon Switzerland",
     "tag": "2026-08",
     "src": "images/trip/cover/saxon-switzerland.jpg",
-    "href": "trips/article.html?post=saxon-switzerland"
+    "href": "trips/article.html?post=saxon-switzerland",
+    "category": "travel"
+  },
+  {
+    "id": "berlin-christmas",
+    "start": "2025",
+    "end": "",
+    "zh": "柏林聖誕市集",
+    "en": "Berlin Christmas markets",
+    "category": "christmas",
+    "tag": "2025",
+    "src": "images/trip/cover/berlin-christmas.jpg",
+    "href": "trips/article.html?post=berlin-christmas"
   }
 ]
