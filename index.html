@@ -33,7 +33,7 @@
 #berlinFood .shop-arrow,#berlinFood .shop-dots{display:none}
 #berlinFood .shop-detail{background:#efefef;color:#111}
 @media(max-width:720px){#berlinFood .shop-card{flex-basis:calc((100% - 24px)/2.5)}}
-#shop-modal{border:0;border-radius:12px;background:white;color:#111;width:min(760px,94vw);max-height:90dvh;box-sizing:border-box;padding:42px 18px 20px;overflow:auto;position:fixed;margin:auto;inset:0;z-index:99999}#shop-modal::backdrop{background:rgba(0,0,0,.55)}#shop-modal .shop-close{position:absolute;right:12px;top:8px;font-size:28px;border:0;background:white;color:#111;cursor:pointer}#shop-modal .shop-modal-nav{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:8px}#shop-modal .shop-modal-nav>button{border:0;background:white;color:#111;font-size:32px;cursor:pointer}#shop-modal #shop-detail{background:white;margin:0;text-align:center}#shop-modal #shop-detail img{width:100%;max-height:62dvh;object-fit:contain;margin:auto}#shop-modal #shop-detail h3{margin:0 0 12px}#shop-modal #shop-detail a{color:#111}</style>
+#shop-modal{border:0;border-radius:12px;background:white;color:#111;width:min(760px,94vw);max-height:90dvh;box-sizing:border-box;padding:42px 18px 20px;overflow:auto;position:fixed;margin:auto;inset:0;z-index:99999}#shop-modal::backdrop{background:rgba(0,0,0,.55)}#shop-modal .shop-close{position:absolute;right:12px;top:8px;font-size:28px;border:0;background:white;color:#111;cursor:pointer}#shop-modal .shop-modal-nav{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:8px}#shop-modal .shop-modal-nav>button{border:0;background:white;color:#111;font-size:32px;cursor:pointer}#shop-modal #shop-detail{background:white;margin:0;text-align:center}#shop-modal #shop-detail img{width:100%;max-height:62dvh;object-fit:contain;margin:auto}#shop-modal #shop-detail h3{margin:0 0 12px}#shop-modal #shop-detail a{color:#111}#berlinFood .shop-page{scroll-snap-type:none;scrollbar-width:none;padding-bottom:5px;overscroll-behavior-x:contain}#berlinFood .shop-page::-webkit-scrollbar{display:none}#berlinFood .shop-card{transition:flex-basis .35s cubic-bezier(.2,.75,.25,1),transform .25s;flex-shrink:0}#berlinFood .shop-page:has(.shop-card:hover) .shop-card:hover{flex-basis:calc((100% - 48px)/5 + 12%)}#berlinFood .shop-page.dragging{cursor:grabbing;user-select:none}#berlinFood .shop-page.dragging .shop-card{cursor:grabbing;flex-basis:calc((100% - 48px)/5 + 8%)}@media(max-width:720px){#berlinFood .shop-page:has(.shop-card:hover) .shop-card:hover,#berlinFood .shop-page.dragging .shop-card{flex-basis:calc((100% - 24px)/2.5)}} </style>
 </head>
 <body>
 
@@ -135,12 +135,15 @@ function renderDetail(){if(selected<0)return;const s=shops[selected];detail.hidd
 function sync(){page=Math.max(0,Math.min(Math.ceil(shops.length/5)-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));[...dots.children].forEach((d,i)=>{d.classList.toggle("active",i===page);d.setAttribute("aria-current",i===page?"true":"false");});}
 function go(p){page=Math.max(0,Math.min(Math.ceil(shops.length/5)-1,p));[...track.children].forEach((g,i)=>g.style.display=i===page?"grid":"none");[...dots.children].forEach((d,i)=>{d.classList.toggle("active",i===page);d.setAttribute("aria-current",i===page?"true":"false");});}
 document.querySelectorAll("#berlinFood .shop-page").forEach(row=>{
-let down=false,x=0,scroll=0,moved=false;
-row.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;down=true;moved=false;x=e.clientX;scroll=row.scrollLeft;});
-row.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-x;if(Math.abs(dx)>6){moved=true;row.style.scrollSnapType="none";row.scrollLeft=scroll-dx;}});
-const stop=()=>{down=false;row.style.scrollSnapType="";};row.addEventListener("pointerup",stop);row.addEventListener("pointerleave",stop);
+let down=false,x=0,last=0,velocity=0,moved=false,frame=0,time=0;
+function animate(){velocity*=.92;if(Math.abs(velocity)<.2){row.classList.remove("dragging");return;}row.scrollLeft+=velocity;frame=requestAnimationFrame(animate);}
+row.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;cancelAnimationFrame(frame);down=true;moved=false;x=last=e.clientX;velocity=0;time=performance.now();});
+row.addEventListener("pointermove",e=>{if(!down)return;if(Math.abs(e.clientX-x)>5&&!moved){moved=true;row.setPointerCapture(e.pointerId);row.classList.add("dragging");}if(moved){const dx=last-e.clientX;row.scrollLeft+=dx;velocity=dx*16/Math.max(8,performance.now()-time);e.preventDefault();}last=e.clientX;time=performance.now();});
+function stop(){if(!down)return;down=false;if(moved){if(performance.now()-time>100)velocity=0;frame=requestAnimationFrame(animate);}}
+row.addEventListener("pointerup",stop);row.addEventListener("pointercancel",stop);row.addEventListener("pointerleave",()=>{if(!moved)stop();});
 row.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
 row.addEventListener("dragstart",e=>e.preventDefault());
+row.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();row.scrollLeft+=e.deltaX||e.deltaY;}},{passive:false});
 });
 document.getElementById("lang").addEventListener("click",()=>{renderDetail();document.querySelectorAll("#berlinFood .shop-food-name").forEach(el=>el.textContent=el.dataset[lang]);});
 
