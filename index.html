@@ -20,6 +20,19 @@
 
 .berlin-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}.berlin-cover{display:block;overflow:hidden;border:2px solid #111;border-radius:12px;color:inherit;text-decoration:none;background:#fffaf0}.berlin-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .25s}.berlin-cover:hover img{transform:scale(1.04)}.berlin-cover span{display:block;padding:.8rem;font-family:"Caveat Brush","Huninn",cursive;font-size:1.25rem;line-height:1.4;color:#111}.berlin-back{display:inline-block;margin-bottom:1rem;color:inherit}@media(max-width:720px){.berlin-covers{grid-template-columns:1fr}}
 .shop-carousel{display:flex;align-items:center;gap:8px}.shop-track{display:flex;flex:1;min-width:0;overflow:hidden;touch-action:pan-y;scroll-snap-type:x mandatory;scrollbar-width:none}.shop-track::-webkit-scrollbar{display:none}.shop-page{width:100%;flex:0 0 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;scroll-snap-align:start}.shop-card{padding:0;border:2px solid #111;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;min-width:0;align-self:start;font:inherit;color:#111}.shop-thumb{aspect-ratio:3/4;overflow:hidden}.shop-thumb img{width:100%;height:100%;object-fit:cover}.shop-card span{display:block;padding:5px 2px;font-size:clamp(9px,1.5vw,16px);overflow-wrap:anywhere;min-height:3em}.shop-arrow{border:1px solid #111;border-radius:8px;background:#fffaf0;color:#111;cursor:pointer;font-size:20px;padding:4px}.shop-dots{display:flex;justify-content:center;gap:12px;margin:16px}.shop-dots button{width:12px;height:12px;border:1px solid #111;border-radius:50%;background:#ddd;padding:0;cursor:pointer}.shop-dots button.active{background:#ffe14d}.shop-detail{margin:16px 0}.shop-detail img{display:block;max-width:100%;max-height:420px;object-fit:contain}.food-archive-title{margin-top:2rem}
+
+#berlinFood .shop-carousel{display:block;position:relative}
+#berlinFood .shop-track{display:grid;gap:12px;overflow:visible;touch-action:auto;scroll-snap-type:none}
+#berlinFood .shop-page{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;touch-action:pan-x pan-y;cursor:grab}
+#berlinFood .shop-card{flex:0 0 calc((100% - 48px)/5);box-sizing:border-box;border:0;border-radius:10px;background:#efefef;color:#111;text-align:left;padding:10px;scroll-snap-align:start;align-self:stretch}
+#berlinFood .shop-thumb{aspect-ratio:1/1;border-radius:4px;background:#e6e6e6}
+#berlinFood .shop-thumb img{object-fit:contain;transition:transform .25s}
+#berlinFood .shop-card:hover img{transform:scale(1.06)}
+#berlinFood .shop-card span{background:transparent!important;min-height:0;padding:6px 0 0;font-weight:900;font-size:14px}
+#berlinFood .shop-card small{display:block;font-size:12px;line-height:1.4}
+#berlinFood .shop-arrow,#berlinFood .shop-dots{display:none}
+#berlinFood .shop-detail{background:#efefef;color:#111}
+@media(max-width:720px){#berlinFood .shop-card{flex-basis:calc((100% - 24px)/2.5)}}
 </style>
 </head>
 <body>
@@ -114,14 +127,23 @@ for(let p=0;p<Math.ceil(shops.length/5);p++){
  shops.slice(p*5,p*5+5).forEach((s,j)=>{
  const b=document.createElement("button");b.type="button";b.className="shop-card";
  const thumb=document.createElement("div");thumb.className="shop-thumb";thumb.innerHTML=s.src?'<img alt="" src="'+s.src+'">':ph(j);
- const label=document.createElement("span");label.textContent=s.name;label.style.background=colors[j];b.append(thumb,label);b.onclick=()=>{selected=p*5+j;renderDetail();};group.append(b);
+ const label=document.createElement("span");label.textContent=s.name;label.style.background=colors[j];const food=document.createElement("small");food.className="shop-food-name";food.dataset.zh=s.zh;food.dataset.en=s.en;food.textContent=s[lang];b.append(thumb,label,food);b.onclick=()=>{selected=p*5+j;renderDetail();};group.append(b);
  });track.append(group);
  const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Group "+(p+1));dot.onclick=()=>go(p);dots.append(dot);
 }
 function renderDetail(){if(selected<0)return;const s=shops[selected];detail.hidden=false;detail.replaceChildren();const title=document.createElement("h3");title.textContent=s.name;detail.append(title);if(s.src){const img=document.createElement("img");img.src=s.src;img.alt=s.name;detail.append(img);}const desc=document.createElement("p");desc.textContent=s[lang];detail.append(desc);if(s.map){const a=document.createElement("a");a.href=s.map;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Google Maps ↗";detail.append(a);}}
 function sync(){page=Math.max(0,Math.min(Math.ceil(shops.length/5)-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));[...dots.children].forEach((d,i)=>{d.classList.toggle("active",i===page);d.setAttribute("aria-current",i===page?"true":"false");});}
 function go(p){page=Math.max(0,Math.min(Math.ceil(shops.length/5)-1,p));[...track.children].forEach((g,i)=>g.style.display=i===page?"grid":"none");[...dots.children].forEach((d,i)=>{d.classList.toggle("active",i===page);d.setAttribute("aria-current",i===page?"true":"false");});}
-let startX=0;track.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;},{passive:true});track.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>35)go(page+(dx<0?1:-1));},{passive:true});document.getElementById("shop-prev").onclick=()=>go(page-1);document.getElementById("shop-next").onclick=()=>go(page+1);document.getElementById("lang").addEventListener("click",renderDetail);go(0);
+document.querySelectorAll("#berlinFood .shop-page").forEach(row=>{
+let down=false,x=0,scroll=0,moved=false;
+row.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;down=true;moved=false;x=e.clientX;scroll=row.scrollLeft;});
+row.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-x;if(Math.abs(dx)>6){moved=true;row.style.scrollSnapType="none";row.scrollLeft=scroll-dx;}});
+const stop=()=>{down=false;row.style.scrollSnapType="";};row.addEventListener("pointerup",stop);row.addEventListener("pointerleave",stop);
+row.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+row.addEventListener("dragstart",e=>e.preventDefault());
+});
+document.getElementById("lang").addEventListener("click",()=>{renderDetail();document.querySelectorAll("#berlinFood .shop-food-name").forEach(el=>el.textContent=el.dataset[lang]);});
+
 })();
 </script>
 </body>
