@@ -152,3 +152,4 @@ flip.onclick=()=>flip.classList.toggle("on");
 flip.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip.classList.toggle("on")}};
 
 build(); postcard(); setLang("zh"); route();
+fetch("trips/index.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(a=>{if(Array.isArray(a)){ITEMS.trip=a;build();setLang(lang);}}).catch(()=>{});
