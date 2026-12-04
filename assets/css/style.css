@@ -103,3 +103,6 @@ footer{text-align:center;padding:1rem;font-family:"Caveat Brush",cursive;font-si
 /* Dark brown text on cream surfaces only */
 .face,.box,.quick a,.hint,.lang,.post p:not(.jump),.jump a{color:#493528}
 .quick a:hover,.jump a:hover{color:var(--ink)}
+
+/* Cream photo captions and hover descriptions */
+.panel,.panel .pt,.panel .pd,.swipe figcaption,figcaption{color:#FFF9EB}
