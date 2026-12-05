@@ -26,7 +26,7 @@ const TEXT = {
  goArt:    {zh:"看插圖 →", en:"Drawings →"},
  aboutBody:{zh:"嗨，2025–2026 在柏林交換。這裡收集我的照片、旅行紀錄與插圖。",
             en:"Hi, on exchange in Berlin (2025–2026). This is where I keep my photos, travel notes and drawings."},
- flipHint: {zh:"👆 點一下明信片翻面", en:"👆 Tap the postcard to flip"},
+ flipHint: {zh:"點我！！！！", en:"Click me!!!!"},
  /* 翻牌背面的長段落介紹：把你的文字貼在引號裡，想分段就空一行 */
  intro:    {zh:"這是柏林＿大概是柏林的佔據了很多生活樣貌的一個片段\n\n我給這座城市一個亂七八糟的形狀\n煙、啤酒、夜店好像是這座城市的形象\n\nBerlin is a dirty and sexy city.\n\n但是在這巨大的城市中生活，我很喜歡！",
             en:"This is Berlin — perhaps a glimpse of the city that filled so much of my everyday life.\n\nI give this city a messy shape.\nSmoke, beer and nightclubs seem to define its image.\n\nBerlin is a dirty and sexy city.\n\nBut I love living in this enormous city!"}
