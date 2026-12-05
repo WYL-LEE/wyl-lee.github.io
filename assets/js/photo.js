@@ -1,0 +1,152 @@
+const filmGallery = document.querySelector(".photo-gallery");
+const filmViewer = document.querySelector("#film-viewer");
+const filmImage = document.querySelector("#film-image");
+const photoAlbums = document.querySelector("#photo-albums");
+const photoAlbum = document.querySelector("#photo-album");
+const photoTitle = document.querySelector("#photo-album-title");
+const photoEmpty = document.querySelector("#photo-empty");
+const albumButtons = [...photoAlbums.querySelectorAll("[data-album]")];
+const phoneWidth = matchMedia("(max-width: 600px)");
+const tabletWidth = matchMedia("(max-width: 1024px)");
+let activeAlbum = "";
+let filmIndex = 0;
+
+function albumPhotos() {
+  return ITEMS.photo.filter((photo) => photo.src && (photo.album || "film") === activeAlbum);
+}
+let filmPointerStart;
+
+function filmLabel(zh, en) {
+  return lang === "zh" ? zh : en;
+}
+
+function updateFilmLanguage() {
+  filmViewer.querySelector("#film-close").setAttribute("aria-label", filmLabel("關閉照片", "Close photo"));
+  filmViewer.querySelector("#film-prev").setAttribute("aria-label", filmLabel("上一張", "Previous photo"));
+  filmViewer.querySelector("#film-next").setAttribute("aria-label", filmLabel("下一張", "Next photo"));
+  filmViewer.setAttribute("aria-label", filmLabel("照片瀏覽", "Photo viewer"));
+  if (filmViewer.open) showFilm(filmIndex);
+}
+
+function showFilm(index) {
+  const photos = albumPhotos();
+  filmIndex = (index + photos.length) % photos.length;
+  const photo = photos[filmIndex];
+  filmImage.src = photo.src;
+  filmImage.alt = photo[lang] || filmLabel("街景照片", "Street photograph");
+  const caption = [photo[lang], photo.desc?.[lang]].filter(Boolean).join(" · ");
+  filmViewer.querySelector("#film-caption").textContent = caption;
+  filmViewer.querySelector("#film-caption").hidden = !caption;
+  filmViewer.querySelector("#film-count").textContent = `${filmIndex + 1} / ${photos.length}`;
+}
+
+function createPhotoTile(photo, index, repeated) {
+  const tile = document.createElement("button");
+  tile.className = "photo-tile";
+  tile.type = "button";
+  if (repeated) {
+    tile.tabIndex = -1;
+    tile.setAttribute("aria-hidden", "true");
+  }
+  const image = new Image();
+  image.alt = photo[lang] || filmLabel(`街景照片 ${index + 1}`, `Street photograph ${index + 1}`);
+  image.loading = "lazy";
+  image.decoding = "async";
+  if (photo.width && photo.height) {
+    image.width = photo.width;
+    image.height = photo.height;
+  }
+  image.src = photo.src;
+  tile.append(image);
+  tile.onclick = () => {
+    showFilm(index);
+    filmViewer.showModal();
+  };
+  return tile;
+}
+
+function renderFilmGallery() {
+  updateFilmLanguage();
+  if (!activeAlbum) return;
+  const button = albumButtons.find((item) => item.dataset.album === activeAlbum);
+  photoTitle.textContent = button.querySelector("span").dataset[lang];
+  const photos = albumPhotos();
+  photoEmpty.hidden = photos.length > 0;
+  const count = phoneWidth.matches ? 2 : tabletWidth.matches ? 3 : 4;
+  const columns = Array.from({ length: Math.min(count, photos.length) }, () => []);
+  photos.forEach((photo, index) => columns[index % count].push({ photo, index }));
+  filmGallery.replaceChildren(...columns.map((entries) => {
+    const column = document.createElement("div");
+    column.className = "photo-column";
+    const track = document.createElement("div");
+    track.className = "photo-track";
+    track.style.setProperty("--duration", `${entries.length * 19}s`);
+    // Short albums stay static until they have enough photos to fill a column.
+    column.classList.toggle("photo-column-moving", entries.length >= 5);
+    for (const repeated of [false, true]) {
+      if (repeated && entries.length < 5) break;
+      const strip = document.createElement("div");
+      strip.className = repeated ? "photo-strip photo-repeat" : "photo-strip";
+      strip.append(...entries.map(({ photo, index }) => createPhotoTile(photo, index, repeated)));
+      track.append(strip);
+    }
+    column.append(track);
+    return column;
+  }));
+}
+
+for (const breakpoint of [phoneWidth, tabletWidth]) {
+  breakpoint.addEventListener("change", renderFilmGallery);
+}
+for (const button of albumButtons) {
+  button.onclick = () => {
+    activeAlbum = button.dataset.album;
+    photoAlbums.hidden = true;
+    photoAlbum.hidden = false;
+    renderFilmGallery();
+    photoTitle.focus();
+  };
+}
+document.querySelector("#photo-back").onclick = () => {
+  const button = albumButtons.find((item) => item.dataset.album === activeAlbum);
+  activeAlbum = "";
+  filmGallery.replaceChildren();
+  photoAlbum.hidden = true;
+  photoAlbums.hidden = false;
+  button.focus();
+};
+filmViewer.addEventListener("close", () => {
+  if (document.activeElement?.classList.contains("photo-tile")) return;
+  filmGallery.querySelectorAll(".photo-strip:not(.photo-repeat) .photo-tile")
+    .forEach((tile) => {
+      if (tile.firstChild.getAttribute("src") === filmImage.getAttribute("src")) {
+        tile.focus({ preventScroll: true });
+      }
+    });
+});
+
+filmViewer.querySelector("#film-close").onclick = () => filmViewer.close();
+filmViewer.querySelector("#film-prev").onclick = () => showFilm(filmIndex - 1);
+filmViewer.querySelector("#film-next").onclick = () => showFilm(filmIndex + 1);
+filmViewer.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    showFilm(filmIndex + (event.key === "ArrowLeft" ? -1 : 1));
+  }
+});
+filmImage.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "touch") {
+    filmPointerStart = { x: event.clientX, y: event.clientY };
+    filmImage.setPointerCapture(event.pointerId);
+  }
+});
+filmImage.addEventListener("pointerup", (event) => {
+  if (!filmPointerStart) return;
+  const dx = event.clientX - filmPointerStart.x;
+  const dy = event.clientY - filmPointerStart.y;
+  filmPointerStart = undefined;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    showFilm(filmIndex + (dx < 0 ? 1 : -1));
+  }
+});
+filmImage.addEventListener("pointercancel", () => { filmPointerStart = undefined; });

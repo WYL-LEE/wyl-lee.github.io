@@ -99,6 +99,7 @@ function setLang(l) {
   document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
   $$("[data-t]").forEach((e) => (e.textContent = TEXT[e.dataset.t][l]));
   $$("[data-zh]").forEach((e) => (e.textContent = e.dataset[l]));
+  renderFilmGallery();
   $("#lang").textContent = l === "zh" ? "EN" : "中";
 }
 function menu(open) {
@@ -229,6 +230,7 @@ flip.onkeydown = (e) => {
   }
 };
 
+ITEMS.photo = [];
 ITEMS.art = [];
 build();
 postcard();

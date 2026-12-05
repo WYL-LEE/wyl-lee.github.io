@@ -85,7 +85,8 @@
 #home .flip .hint{display:table;margin:8px 0 0 auto;text-align:right}
 @media(min-width:761px){main{max-width:1600px;width:94%;box-sizing:border-box;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}#home .home-layout{gap:clamp(24px,3vw,54px)}#home #bigname{font-size:clamp(3rem,6.5vw,8rem)}#home .sub{font-size:clamp(1.15rem,1.6vw,1.65rem)}#home .quick a{font-size:1.2rem;min-height:56px}#home .hint{font-size:1.1rem}header .logo{font-size:clamp(1.4rem,2vw,2rem)}}
 @media(max-width:760px){#home #bigname{font-size:clamp(2rem,8.5vw,4rem)}}
-</style><style>#home .flip .hint{font-size:.75rem;padding:2px 9px;line-height:1.4}</style></head>
+</style><style>#home .flip .hint{font-size:.75rem;padding:2px 9px;line-height:1.4}</style><link rel="stylesheet" href="assets/css/photo.css?v=2">
+</head>
 <body>
 
 <div id="flower" aria-hidden="true">
@@ -150,7 +151,38 @@
 <section class="view" id="berlinCorners"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我想記住的小角落" data-en="Little Corners I Want to Remember"></h2><div class="grid" data-cat="berlinCorners"></div><p class="box" data-t="berlinPending"></p></section>
 <section class="view" id="berlinFriends"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我和朋友一起去的地方" data-en="Places I Visited with Friends"></h2><div class="grid" data-cat="berlinFriends"></div><p class="box" data-t="berlinPending"></p></section>
 
-<section class="view" id="photo"><h2 data-t="photo"></h2><div class="grid" data-cat="photo"></div></section>
+<section class="view" id="photo">
+  <div id="photo-albums">
+    <h2 data-t="photo">攝影</h2>
+    <div class="photo-album-list">
+      <button type="button" data-album="film">
+        <img src="images/photo/film-1.jpg" width="1920" height="1273" alt="" loading="lazy">
+        <span data-zh="那些用底片速速拍下的日子" data-en="Those Days on Film">那些用底片速速拍下的日子</span>
+      </button>
+      <button type="button" data-album="phone">
+        <span data-zh="那些用手機速速咖嚓的日子" data-en="Those Days Captured on My Phone">那些用手機速速咖嚓的日子</span>
+      </button>
+    </div>
+  </div>
+  <div id="photo-album" hidden>
+    <button id="photo-back" type="button" data-zh="← 回相簿" data-en="← Back to albums">← 回相簿</button>
+    <h2 id="photo-album-title" tabindex="-1"></h2>
+    <div class="photo-gallery"></div>
+    <p id="photo-empty" hidden data-zh="照片整理中" data-en="Photos coming soon">照片整理中</p>
+  </div>
+</section>
+<dialog id="film-viewer">
+  <button id="film-close" type="button" autofocus>×</button>
+  <div class="film-stage">
+    <button id="film-prev" type="button">‹</button>
+    <img id="film-image" alt="" draggable="false">
+    <button id="film-next" type="button">›</button>
+  </div>
+  <div aria-live="polite">
+    <p id="film-caption" hidden></p>
+    <p id="film-count"></p>
+  </div>
+</dialog>
 <section class="view" id="trip"><div id="travel-explorer"><div class="travel-controls"><button id="travel-general" type="button" aria-pressed="true">一般旅行</button><button id="travel-christmas" type="button" aria-pressed="false">聖誕市集篇</button></div><div class="travel-controls"><button type="button" data-travel-year="all" aria-pressed="true">全部時間</button><button type="button" data-travel-year="2025" aria-pressed="false">2025</button><button type="button" data-travel-year="2026" aria-pressed="false">2026</button></div><div id="travel-layout" class="travel"><div id="travel-cards" aria-label="Travel timeline"></div><article id="travel-feature" aria-live="polite"></article></div><h3 class="travel-map-title" data-zh="旅行足跡" data-en="Travel footprints">旅行足跡</h3><div id="travel-map" aria-label="Travel map"></div><div id="travel-detail"></div></div></section>
 <section class="view" id="art"><h2 data-t="art"></h2><div class="grid" data-cat="art"></div></section>
 <section class="view" id="exchange"><h2 data-t="exchange"></h2><div class="ex-book"><div class="ex-paper"><div id="ex-index"></div><article id="ex-article" hidden></article></div></div></section>
@@ -172,7 +204,8 @@
 </div>
 
 <script src="assets/js/data.js?v=postcard-hint-fix"></script>
-<script src="assets/js/main.js?v=title-words-fix"></script>
+<script src="assets/js/photo.js?v=2"></script>
+<script src="assets/js/main.js?v=film-gallery-2"></script>
 <script>
 (async function(){
 let shops=[{"name":"Good Morning Monday","zh":"早午餐","en":"Brunch","src":"images/berlin/food/berlinfood10.webp.jpg"},{"name":"annelies","zh":"鬆餅","en":"Pancakes","src":"images/berlin/food/berlinfood-5.jpeg"},{"name":"多夏 DOSHA","zh":"台灣茶飲","en":"Taiwanese tea","map":"https://maps.app.goo.gl/A7dDrCMHQDzevkGi7","src":"images/berlin/food/berlinfood16.jpg"},{"name":"Pizza Point","zh":"好吃又便宜的披薩！","en":"Delicious and affordable pizza!","map":"https://maps.app.goo.gl/pJvK8UVfgmRoWada8","src":"images/berlin/food/berlinfood15.jpg"},{"name":"Café KuchenZeit","zh":"甜甜圈與咖啡","en":"Doughnut and coffee","src":"images/berlin/food/berlinfood-6.jpeg"},{"name":"Croissant Couture","zh":"開心果可頌","en":"Pistachio croissant","src":"images/berlin/food/berlinfood-7.jpeg"},{"name":"MIBAP","zh":"在柏林也能吃到台灣料理！","en":"You can find Taiwanese food in Berlin, too!","map":"https://maps.app.goo.gl/dPzNF5EpbFFwanm46","src":"images/berlin/food/berlinfood-3.jpeg"},{"name":"Brammibal's Donuts","zh":"甜甜圈","en":"Donuts","map":"https://maps.app.goo.gl/JRAWcyBfDj56MWVz5","src":"images/berlin/food/berlinfood7.webp.jpg"},{"name":"Dunya Gemüse Kebab","zh":"Döner","en":"Döner","src":"images/berlin/food/berlinfood11.webp.jpg"},{"name":"Rüyam Gemüse Kebab","zh":"柏林的土耳其烤肉很好吃!","en":"The Turkish kebab in Berlin is so good!","src":"images/berlin/food/berlinfood-2.jpeg"},{"name":"Burgermeister","zh":"漢堡","en":"Burgers","src":"images/berlin/food/berlinfood9.webp.jpg"},{"name":"Frittenwerk","zh":"薯條、咖哩香腸","en":"Fries and currywurst","src":"images/berlin/food/berlinfood8.webp.jpg"},{"name":"Eiscafé Scutari","zh":"冰淇淋","en":"Ice cream","src":"images/berlin/food/berlinfood6.webp.jpg"},{"name":"Curry 36","zh":"咖哩香腸與薯條","en":"Currywurst and fries","src":"images/berlin/food/berlinfood-1.jpeg","map":"https://www.google.com/maps/search/?api=1&query=Curry%2036%20Berlin"},{"name":"Shōdo Udon Lab","src":"images/berlin/food/berlinfood-4.jpeg","zh":"咖哩烏龍麵與炸排","en":"Curry udon with fried cutlet","map":"https://www.google.com/maps/search/?api=1&query=Sh%C5%8Ddo%20Udon%20Lab%20Berlin"}];try{const r=await fetch("berlin/food.json");if(r.ok){const a=await r.json();if(Array.isArray(a)&&a.length)shops=a;}}catch{}
