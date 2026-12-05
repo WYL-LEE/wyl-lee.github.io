@@ -56,7 +56,7 @@ html:has(#film-viewer[open]) .photo-track,
 .photo-tile:focus-visible { outline: 2px solid #fff9eb; outline-offset: -2px; }
 @keyframes photo-drift { to { transform: translateY(-50%); } }
 @media (hover: hover) {
-  .photo-column:has(.photo-tile:hover) .photo-track { animation-play-state: paused; }
+  .photo-column:hover .photo-track { animation-play-state: paused; }
   .photo-tile:hover { transform: scale(1.03); position: relative; z-index: 1; }
 }
 @media (max-width: 600px) { .photo-album-list { grid-template-columns: 1fr; } }
