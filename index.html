@@ -80,6 +80,11 @@
 #home .flip{width:100%;max-width:none;margin:0;transform:none!important}#home .flip-in{min-height:0;aspect-ratio:3/2}#home .flip:not(.on) .flip-in{transform:none!important}#home .front img{object-fit:contain}
 #home .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px;padding-top:20px;border-top:1px solid #FFF9EB66}#home .quick a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;box-sizing:border-box;padding:8px 12px}
 @media(max-width:760px){#home .home-layout{grid-template-columns:1fr;gap:18px;padding:12px 0 20px}#home #bigname{font-size:clamp(2.2rem,9vw,4rem)}#home .quick{grid-template-columns:repeat(2,minmax(0,1fr))}#home .quick a:last-child{grid-column:1/-1}}
+</style><style>
+#bigname .title-word{display:inline-block;white-space:nowrap;font-weight:inherit}
+#home .flip .hint{display:table;margin:8px 0 0 auto;text-align:right}
+@media(min-width:761px){main{max-width:1600px;width:94%;box-sizing:border-box;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}#home .home-layout{gap:clamp(24px,3vw,54px)}#home #bigname{font-size:clamp(3rem,6.5vw,8rem)}#home .sub{font-size:clamp(1.15rem,1.6vw,1.65rem)}#home .quick a{font-size:1.2rem;min-height:56px}#home .hint{font-size:1.1rem}header .logo{font-size:clamp(1.4rem,2vw,2rem)}}
+@media(max-width:760px){#home #bigname{font-size:clamp(2rem,8.5vw,4rem)}}
 </style></head>
 <body>
 
@@ -166,8 +171,8 @@
   </div>
 </div>
 
-<script src="assets/js/data.js?v=rain-no-float"></script>
-<script src="assets/js/main.js?v=berlin-six"></script>
+<script src="assets/js/data.js?v=postcard-hint></script>
+<script src="assets/js/main.js?v=title-words></script>
 <script>
 (async function(){
 let shops=[{"name":"Good Morning Monday","zh":"早午餐","en":"Brunch","src":"images/berlin/food/berlinfood10.webp.jpg"},{"name":"annelies","zh":"鬆餅","en":"Pancakes","src":"images/berlin/food/berlinfood-5.jpeg"},{"name":"多夏 DOSHA","zh":"台灣茶飲","en":"Taiwanese tea","map":"https://maps.app.goo.gl/A7dDrCMHQDzevkGi7","src":"images/berlin/food/berlinfood16.jpg"},{"name":"Pizza Point","zh":"好吃又便宜的披薩！","en":"Delicious and affordable pizza!","map":"https://maps.app.goo.gl/pJvK8UVfgmRoWada8","src":"images/berlin/food/berlinfood15.jpg"},{"name":"Café KuchenZeit","zh":"甜甜圈與咖啡","en":"Doughnut and coffee","src":"images/berlin/food/berlinfood-6.jpeg"},{"name":"Croissant Couture","zh":"開心果可頌","en":"Pistachio croissant","src":"images/berlin/food/berlinfood-7.jpeg"},{"name":"MIBAP","zh":"在柏林也能吃到台灣料理！","en":"You can find Taiwanese food in Berlin, too!","map":"https://maps.app.goo.gl/dPzNF5EpbFFwanm46","src":"images/berlin/food/berlinfood-3.jpeg"},{"name":"Brammibal's Donuts","zh":"甜甜圈","en":"Donuts","map":"https://maps.app.goo.gl/JRAWcyBfDj56MWVz5","src":"images/berlin/food/berlinfood7.webp.jpg"},{"name":"Dunya Gemüse Kebab","zh":"Döner","en":"Döner","src":"images/berlin/food/berlinfood11.webp.jpg"},{"name":"Rüyam Gemüse Kebab","zh":"柏林的土耳其烤肉很好吃!","en":"The Turkish kebab in Berlin is so good!","src":"images/berlin/food/berlinfood-2.jpeg"},{"name":"Burgermeister","zh":"漢堡","en":"Burgers","src":"images/berlin/food/berlinfood9.webp.jpg"},{"name":"Frittenwerk","zh":"薯條、咖哩香腸","en":"Fries and currywurst","src":"images/berlin/food/berlinfood8.webp.jpg"},{"name":"Eiscafé Scutari","zh":"冰淇淋","en":"Ice cream","src":"images/berlin/food/berlinfood6.webp.jpg"},{"name":"Curry 36","zh":"咖哩香腸與薯條","en":"Currywurst and fries","src":"images/berlin/food/berlinfood-1.jpeg","map":"https://www.google.com/maps/search/?api=1&query=Curry%2036%20Berlin"},{"name":"Shōdo Udon Lab","src":"images/berlin/food/berlinfood-4.jpeg","zh":"咖哩烏龍麵與炸排","en":"Curry udon with fried cutlet","map":"https://www.google.com/maps/search/?api=1&query=Sh%C5%8Ddo%20Udon%20Lab%20Berlin"}];try{const r=await fetch("berlin/food.json");if(r.ok){const a=await r.json();if(Array.isArray(a)&&a.length)shops=a;}}catch{}
