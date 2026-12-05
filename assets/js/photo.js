@@ -103,22 +103,66 @@ function renderFilmGallery() {
   }));
 }
 
+function getPhotoDrift(target) {
+  const column = target.closest(".photo-column-moving");
+  const track = column?.firstElementChild;
+  const animation = track?.getAnimations().find((item) => item.animationName === "photo-drift");
+  const distance = track?.firstElementChild.getBoundingClientRect().height;
+  if (!animation || distance <= column.clientHeight) return;
+
+  const { duration, direction } = animation.effect.getTiming();
+  return { column, animation, duration, direction, distance };
+}
+
+function movePhotoDrift(drift, pixels) {
+  const { animation, duration, direction, distance } = drift;
+  const offset = pixels * duration / distance;
+  const time = animation.currentTime + (direction === "reverse" ? -offset : offset);
+  animation.currentTime = ((time % duration) + duration) % duration;
+}
+
 filmGallery.addEventListener("wheel", (event) => {
   if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-  const column = event.target.closest(".photo-column-moving");
-  const track = column?.firstElementChild;
-  const drift = track?.getAnimations().find((animation) => animation.animationName === "photo-drift");
+  const drift = getPhotoDrift(event.target);
   if (!drift || !event.cancelable) return;
 
-  const distance = track.firstElementChild.getBoundingClientRect().height;
-  if (distance <= column.clientHeight) return;
-  const duration = drift.effect.getComputedTiming().duration;
-  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? column.clientHeight : 1;
-  const direction = drift.effect.getTiming().direction === "reverse" ? -1 : 1;
-  const time = drift.currentTime + direction * event.deltaY * unit * duration / distance;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? drift.column.clientHeight : 1;
   event.preventDefault();
-  drift.currentTime = ((time % duration) + duration) % duration;
+  movePhotoDrift(drift, event.deltaY * unit);
 }, { passive: false });
+
+let photoTouch;
+
+function finishPhotoTouch() {
+  photoTouch?.drift.animation.effect.target.style.removeProperty("animation-play-state");
+  photoTouch = undefined;
+}
+
+filmGallery.addEventListener("touchstart", (event) => {
+  finishPhotoTouch();
+  if (event.touches.length !== 1) return;
+  const drift = getPhotoDrift(event.target);
+  if (!drift) return;
+
+  const { clientX, clientY } = event.touches[0];
+  drift.animation.effect.target.style.animationPlayState = "paused";
+  photoTouch = { drift, x: clientX, y: clientY, dragging: false };
+}, { passive: true });
+
+filmGallery.addEventListener("touchmove", (event) => {
+  if (!photoTouch || !event.cancelable || event.touches.length !== 1) return;
+  const { clientX, clientY } = event.touches[0];
+  const deltaY = photoTouch.y - clientY;
+  if (!photoTouch.dragging && (Math.abs(deltaY) < 6 || Math.abs(deltaY) <= Math.abs(photoTouch.x - clientX))) return;
+
+  event.preventDefault();
+  photoTouch.dragging = true;
+  movePhotoDrift(photoTouch.drift, deltaY);
+  photoTouch.y = clientY;
+}, { passive: false });
+
+filmGallery.addEventListener("touchend", finishPhotoTouch);
+filmGallery.addEventListener("touchcancel", finishPhotoTouch);
 
 for (const breakpoint of [phoneWidth, tabletWidth]) {
   breakpoint.addEventListener("change", renderFilmGallery);
