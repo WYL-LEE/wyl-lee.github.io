@@ -86,7 +86,7 @@ function route(){
 
 // 標題
 $("#logo").textContent=SITE_TITLE;
-$("#bigname").innerHTML=[...SITE_TITLE].map(ch=>ch===" "?" ":`<span>${ch}</span>`).join("");
+$("#bigname").innerHTML=SITE_TITLE.split(" ").map(word=>`<b class="title-word">${[...word].map(ch=>`<span>${ch}</span>`).join("")}</b>`).join(" ");
 $("#yr").textContent=new Date().getFullYear();
 
 // 事件
