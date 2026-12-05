@@ -39,7 +39,7 @@ const POSTCARD_IMG = "images/decor/postcard.jpg";   // 例如 "images/decor/post
 const CURSOR_IMG = "images/decor/draw-1.png";
 
 /* 首頁會飄浮的插圖，最多 4 張，留空就是預設的星星和圓圈 */
-const FLOAT_IMGS = ["images/decor/draw-2.png", "images/decor/draw-3.png"];
+const FLOAT_IMGS = [];
 
 /* 三個分類的作品。
    zh / en：卡片下方的標題；tag：標題右邊的小字（日期、地點都可以）
