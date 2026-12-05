@@ -74,7 +74,13 @@
 #travel-layout.travel #travel-cards{height:0;min-height:100%;max-height:none;box-sizing:border-box;overflow-y:auto;align-self:stretch;background:#A4472C;border-radius:12px;padding:12px}
 #travel-layout.travel #travel-feature{box-sizing:border-box;align-self:stretch}
 }
-</style><style>#travel-explorer .travel-heading{text-align:left;padding:8px 0 16px}body>header{position:sticky;top:0;z-index:80}</style><link rel="stylesheet" href="assets/css/mobile.css?v=1"></head>
+</style><style>#travel-explorer .travel-heading{text-align:left;padding:8px 0 16px}body>header{position:sticky;top:0;z-index:80}</style><link rel="stylesheet" href="assets/css/mobile.css?v=1"><style>
+#home .home-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(20px,4vw,60px) 0 24px}
+#home .home-copy{min-width:0}#home #bigname{font-size:clamp(2.5rem,5.5vw,5.5rem);overflow-wrap:normal}#home .sub{max-width:100%}
+#home .flip{width:100%;max-width:none;margin:0;transform:none!important}#home .flip-in{min-height:0;aspect-ratio:3/2}#home .flip:not(.on) .flip-in{transform:none!important}#home .front img{object-fit:contain}
+#home .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px;padding-top:20px;border-top:1px solid #FFF9EB66}#home .quick a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;box-sizing:border-box;padding:8px 12px}
+@media(max-width:760px){#home .home-layout{grid-template-columns:1fr;gap:18px;padding:12px 0 20px}#home #bigname{font-size:clamp(2.2rem,9vw,4rem)}#home .quick{grid-template-columns:repeat(2,minmax(0,1fr))}#home .quick a:last-child{grid-column:1/-1}}
+</style></head>
 <body>
 
 <div id="flower" aria-hidden="true">
@@ -101,19 +107,19 @@
 
 <main>
 <section class="view hero" id="home">
-<h1 id="bigname"></h1>
-<p class="sub" data-t="heroSub"></p>
+<div class="home-layout"><div class="home-copy"><h1 id="bigname"></h1>
+<p class="sub" data-t="heroSub"></p></div>
 <div class="flip" id="flip" tabindex="0" role="button">
 <div class="flip-in">
 <div class="side front" id="postcard"></div>
 <div class="side back"><div class="introtxt" data-t="intro"></div></div>
 </div>
 <span class="hint" data-t="flipHint"></span>
-</div>
-<div class="quick">
+</div></div>
+<div class="quick"><a href="#berlin" data-t="berlin"></a>
 <a href="#photo" data-t="goPhoto"></a>
 <a href="#trip" data-t="goTrip"></a>
-<a href="#art" data-t="goArt"></a>
+<a href="#art" data-t="goArt"></a><a href="#exchange" data-t="exchange"></a>
 </div>
 </section>
 
