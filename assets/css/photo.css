@@ -56,7 +56,7 @@ html:has(#film-viewer[open]) .photo-track,
 .photo-tile:focus-visible { outline: 2px solid #fff9eb; outline-offset: -2px; }
 @keyframes photo-drift { to { transform: translateY(-50%); } }
 @media (hover: hover) {
-  .photo-column:has(.photo-tile:hover) .photo-track { animation-play-state: paused; }
+  .photo-column:hover .photo-track { animation-play-state: paused; }
   .photo-tile:hover { transform: scale(1.03); position: relative; z-index: 1; }
 }
 @media (max-width: 600px) { .photo-album-list { grid-template-columns: 1fr; } }
@@ -78,19 +78,22 @@ html:has(#film-viewer[open]) .photo-track,
   box-sizing: border-box;
   border: 0;
   padding: 12px;
-  background: #1c1511;
-  color: #fff9eb;
+  background: #fff;
+  color: #1c1511;
 }
+html.custom-cursor #film-viewer,
+html.custom-cursor #film-viewer * { cursor: auto !important; }
 #film-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+html.custom-cursor #film-viewer button { cursor: pointer !important; }
 #film-viewer button {
   min-width: 44px;
   min-height: 44px;
   color: inherit;
   background: transparent;
-  border: 1px solid #fff9eb66;
+  border: 1px solid #1c151166;
   font: inherit;
   font-size: 1.5rem;
-  cursor: pointer !important;
+  cursor: pointer;
 }
 #film-close { justify-self: end; }
 .film-stage {

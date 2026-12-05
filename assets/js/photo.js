@@ -103,6 +103,23 @@ function renderFilmGallery() {
   }));
 }
 
+filmGallery.addEventListener("wheel", (event) => {
+  if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const column = event.target.closest(".photo-column-moving");
+  const track = column?.firstElementChild;
+  const drift = track?.getAnimations().find((animation) => animation.animationName === "photo-drift");
+  if (!drift || !event.cancelable) return;
+
+  const distance = track.firstElementChild.getBoundingClientRect().height;
+  if (distance <= column.clientHeight) return;
+  const duration = drift.effect.getComputedTiming().duration;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? column.clientHeight : 1;
+  const direction = drift.effect.getTiming().direction === "reverse" ? -1 : 1;
+  const time = drift.currentTime + direction * event.deltaY * unit * duration / distance;
+  event.preventDefault();
+  drift.currentTime = ((time % duration) + duration) % duration;
+}, { passive: false });
+
 for (const breakpoint of [phoneWidth, tabletWidth]) {
   breakpoint.addEventListener("change", renderFilmGallery);
 }
