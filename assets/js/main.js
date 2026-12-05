@@ -236,6 +236,7 @@ build();
 postcard();
 setLang("zh");
 route();
+loadPhotoAlbums();
 Promise.all(
   Object.entries({
     berlinSpots: "berlin/spots.json",
@@ -243,7 +244,6 @@ Promise.all(
     berlinFestivals: "berlin/festivals.json",
     berlinCorners: "berlin/corners.json",
     berlinFriends: "berlin/friends.json",
-    photo: "content/photo.json",
     art: "content/art.json",
   }).map(async ([k, p]) => {
     try {

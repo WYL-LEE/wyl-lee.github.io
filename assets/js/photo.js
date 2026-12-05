@@ -9,6 +9,7 @@ const albumButtons = [...photoAlbums.querySelectorAll("[data-album]")];
 const phoneWidth = matchMedia("(max-width: 600px)");
 const tabletWidth = matchMedia("(max-width: 1024px)");
 let activeAlbum = "";
+let photoLoadState = "loading";
 let filmIndex = 0;
 
 function albumPhotos() {
@@ -40,7 +41,7 @@ function showFilm(index) {
   filmViewer.querySelector("#film-count").textContent = `${filmIndex + 1} / ${photos.length}`;
 }
 
-function createPhotoTile(photo, index, repeated) {
+function createPhotoTile(photo, index, repeated, priority) {
   const tile = document.createElement("button");
   tile.className = "photo-tile";
   tile.type = "button";
@@ -50,7 +51,7 @@ function createPhotoTile(photo, index, repeated) {
   }
   const image = new Image();
   image.alt = photo[lang] || filmLabel(`街景照片 ${index + 1}`, `Street photograph ${index + 1}`);
-  image.loading = "lazy";
+  image.loading = priority ? "eager" : "lazy";
   image.decoding = "async";
   if (photo.width && photo.height) {
     image.width = photo.width;
@@ -72,6 +73,13 @@ function renderFilmGallery() {
   photoTitle.textContent = button.querySelector("span").dataset[lang];
   const photos = albumPhotos();
   photoEmpty.hidden = photos.length > 0;
+  if (activeAlbum === "film" && photoLoadState === "loading") {
+    photoEmpty.textContent = filmLabel("底片照片載入中…", "Loading film photos…");
+  } else if (activeAlbum === "film" && photoLoadState === "failed") {
+    photoEmpty.textContent = filmLabel("照片暫時無法載入，請重新整理頁面。", "Photos could not load. Please refresh.");
+  } else {
+    photoEmpty.textContent = filmLabel("照片整理中", "Photos coming soon");
+  }
   const count = phoneWidth.matches ? 2 : tabletWidth.matches ? 3 : 4;
   const columns = Array.from({ length: Math.min(count, photos.length) }, () => []);
   photos.forEach((photo, index) => columns[index % count].push({ photo, index }));
@@ -87,7 +95,7 @@ function renderFilmGallery() {
       if (repeated && entries.length < 5) break;
       const strip = document.createElement("div");
       strip.className = repeated ? "photo-strip photo-repeat" : "photo-strip";
-      strip.append(...entries.map(({ photo, index }) => createPhotoTile(photo, index, repeated)));
+      strip.append(...entries.map(({ photo, index }, position) => createPhotoTile(photo, index, repeated, position < 4)));
       track.append(strip);
     }
     column.append(track);
@@ -150,3 +158,17 @@ filmImage.addEventListener("pointerup", (event) => {
   }
 });
 filmImage.addEventListener("pointercancel", () => { filmPointerStart = undefined; });
+
+async function loadPhotoAlbums() {
+  try {
+    const response = await fetch("content/photo.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Photo list unavailable");
+    const photos = await response.json();
+    if (!Array.isArray(photos)) throw new Error("Invalid photo list");
+    ITEMS.photo = photos;
+    photoLoadState = "ready";
+  } catch {
+    photoLoadState = "failed";
+  }
+  renderFilmGallery();
+}
