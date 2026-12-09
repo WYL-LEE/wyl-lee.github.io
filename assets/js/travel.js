@@ -208,7 +208,7 @@
       }),
   );
   Promise.all([
-    fetch("trips/index.json").then((r) => r.json()),
+    fetch("trips/index.json", { cache: "no-cache" }).then((r) => r.json()),
     fetch("trips/routes.json")
       .then((r) => r.json())
       .catch(() => ({})),
