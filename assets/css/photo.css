@@ -55,8 +55,8 @@ html:has(#film-viewer[open]) .photo-track,
 .photo-tile img { display: block; width: 100%; height: auto; }
 .photo-gallery[data-album="phone"] {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 28px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 24px);
 }
 .photo-gallery[data-album="phone"] .photo-tile img {
   box-sizing: border-box;
@@ -68,9 +68,22 @@ html:has(#film-viewer[open]) .photo-track,
   border: 2px solid #fff9eb;
 }
 @media (max-width: 600px) {
-  .photo-gallery[data-album="phone"] { grid-template-columns: minmax(0, 1fr); }
+  .photo-gallery[data-album="phone"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-gallery[data-album="phone"] .photo-tile img {
     max-height: 75dvh;
+  }
+}
+.photo-gallery[data-album="phone"] .photo-tile:is(:active, :focus-visible) img {
+  border-color: #ffe9a9;
+}
+@media (hover: hover) {
+  .photo-gallery[data-album="phone"] .photo-tile:hover img {
+    border-color: #ffe9a9;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-gallery[data-album="phone"] .photo-tile:active {
+    transform: scale(.98);
   }
 }
 .photo-tile:focus-visible { outline: 2px solid #fff9eb; outline-offset: -2px; }
