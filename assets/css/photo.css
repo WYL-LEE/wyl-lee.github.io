@@ -53,6 +53,10 @@ html:has(#film-viewer[open]) .photo-track,
   transition: transform .2s ease-out;
 }
 .photo-tile img { display: block; width: 100%; height: auto; }
+.photo-gallery[data-album="phone"] .photo-tile img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
 .photo-tile:focus-visible { outline: 2px solid #fff9eb; outline-offset: -2px; }
 @keyframes photo-drift { to { transform: translateY(-50%); } }
 @media (hover: hover) {
