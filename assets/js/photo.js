@@ -69,6 +69,7 @@ function createPhotoTile(photo, index, repeated, priority) {
 function renderFilmGallery() {
   updateFilmLanguage();
   if (!activeAlbum) return;
+  filmGallery.dataset.album = activeAlbum;
   const button = albumButtons.find((item) => item.dataset.album === activeAlbum);
   photoTitle.textContent = button.querySelector("span").dataset[lang];
   const photos = albumPhotos();
