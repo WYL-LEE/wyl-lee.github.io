@@ -53,7 +53,7 @@ html:has(#film-viewer[open]) .photo-track,
   transition: transform .2s ease-out;
 }
 .photo-tile img { display: block; width: 100%; height: auto; }
-.photo-gallery[data-album="phone"] {
+.photo-gallery[data-album="phone"]:not([data-autoscroll]) {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(8px, 1.5vw, 24px);
@@ -68,7 +68,7 @@ html:has(#film-viewer[open]) .photo-track,
   border: 2px solid #fff9eb;
 }
 @media (max-width: 600px) {
-  .photo-gallery[data-album="phone"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-gallery[data-album="phone"]:not([data-autoscroll]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-gallery[data-album="phone"] .photo-tile img {
     max-height: 75dvh;
   }
@@ -173,4 +173,22 @@ html:has(#film-viewer[open]) { overflow: hidden; }
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+#photo-autoscroll {
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  min-height: 44px;
+  border: 1px solid #fff9eb;
+  background: transparent;
+  color: #fff9eb;
+  font: inherit;
+  cursor: pointer;
+}
+#photo-autoscroll[aria-pressed="true"] {
+  background: #fff9eb;
+  color: #493528;
+}
+@media (prefers-reduced-motion: reduce) {
+  #photo-autoscroll { display: none; }
 }
