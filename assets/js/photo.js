@@ -1,6 +1,7 @@
 const filmGallery = document.querySelector(".photo-gallery");
 const filmViewer = document.querySelector("#film-viewer");
 const filmImage = document.querySelector("#film-image");
+const filmThumbnails = document.querySelector("#film-thumbnails");
 const photoAlbums = document.querySelector("#photo-albums");
 const photoAlbum = document.querySelector("#photo-album");
 const photoTitle = document.querySelector("#photo-album-title");
@@ -26,11 +27,32 @@ function updateFilmLanguage() {
   filmViewer.querySelector("#film-prev").setAttribute("aria-label", filmLabel("上一張", "Previous photo"));
   filmViewer.querySelector("#film-next").setAttribute("aria-label", filmLabel("下一張", "Next photo"));
   filmViewer.setAttribute("aria-label", filmLabel("照片瀏覽", "Photo viewer"));
-  if (filmViewer.open) showFilm(filmIndex);
+  filmThumbnails.setAttribute("aria-label", filmLabel("照片縮圖", "Photo thumbnails"));
+  if (filmViewer.open) {
+    renderFilmThumbnails();
+    showFilm(filmIndex);
+  }
+}
+
+function renderFilmThumbnails() {
+  filmThumbnails.replaceChildren(...albumPhotos().map((photo, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", photo[lang] || filmLabel(`第 ${index + 1} 張照片`, `Photo ${index + 1}`));
+    const image = new Image();
+    image.src = photo.src;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    button.append(image);
+    button.onclick = () => showFilm(index);
+    return button;
+  }));
 }
 
 function showFilm(index) {
   const photos = albumPhotos();
+  if (!photos.length) return;
   filmIndex = (index + photos.length) % photos.length;
   const photo = photos[filmIndex];
   filmImage.src = photo.src;
@@ -39,6 +61,13 @@ function showFilm(index) {
   filmViewer.querySelector("#film-caption").textContent = caption;
   filmViewer.querySelector("#film-caption").hidden = !caption;
   filmViewer.querySelector("#film-count").textContent = `${filmIndex + 1} / ${photos.length}`;
+  filmThumbnails.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  const current = filmThumbnails.children[filmIndex];
+  if (current) {
+    current.setAttribute("aria-current", "true");
+    const offset = current.getBoundingClientRect().left - filmThumbnails.getBoundingClientRect().left;
+    filmThumbnails.scrollLeft += offset - (filmThumbnails.clientWidth - current.offsetWidth) / 2;
+  }
 }
 
 function createPhotoTile(photo, index, repeated, priority) {
@@ -60,8 +89,9 @@ function createPhotoTile(photo, index, repeated, priority) {
   image.src = photo.src;
   tile.append(image);
   tile.onclick = () => {
-    showFilm(index);
+    renderFilmThumbnails();
     filmViewer.showModal();
+    showFilm(index);
   };
   return tile;
 }
@@ -80,6 +110,10 @@ function renderFilmGallery() {
     photoEmpty.textContent = filmLabel("照片暫時無法載入，請重新整理頁面。", "Photos could not load. Please refresh.");
   } else {
     photoEmpty.textContent = filmLabel("照片整理中", "Photos coming soon");
+  }
+  if (activeAlbum === "phone") {
+    filmGallery.replaceChildren(...photos.map((photo, index) => createPhotoTile(photo, index, false, index < 2)));
+    return;
   }
   const count = phoneWidth.matches ? 2 : tabletWidth.matches ? 3 : 4;
   const columns = Array.from({ length: Math.min(count, photos.length) }, () => []);
@@ -187,7 +221,7 @@ document.querySelector("#photo-back").onclick = () => {
 };
 filmViewer.addEventListener("close", () => {
   if (document.activeElement?.classList.contains("photo-tile")) return;
-  filmGallery.querySelectorAll(".photo-strip:not(.photo-repeat) .photo-tile")
+  filmGallery.querySelectorAll(".photo-gallery > .photo-tile, .photo-strip:not(.photo-repeat) .photo-tile")
     .forEach((tile) => {
       if (tile.firstChild.getAttribute("src") === filmImage.getAttribute("src")) {
         tile.focus({ preventScroll: true });
