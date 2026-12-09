@@ -21,23 +21,23 @@
   {
     "zh": "英國・伯明罕",
     "en": "Birmingham",
-    "href": "trips/article.html?post=birmingham",
+    "href": "trips/birmingham.html",
     "id": "birmingham",
     "start": "2025-10-16",
     "end": "2025-10-19",
     "tag": "2025-10",
-    "src": "images/trip/cover/birmingham.jpg",
+    "src": "images/trip/cover/birmingham.webp",
     "category": "travel"
   },
   {
     "zh": "英國・倫敦",
     "en": "London",
-    "href": "trips/article.html?post=london",
+    "href": "trips/london.html",
     "id": "london",
     "start": "2025-11-14",
     "end": "2025-11-17",
     "tag": "2025-11",
-    "src": "images/trip/cover/london.jpg",
+    "src": "images/trip/cover/london.webp",
     "category": "travel"
   },
   {
@@ -47,8 +47,8 @@
     "zh": "科隆與杜塞道夫",
     "en": "Cologne & Düsseldorf",
     "tag": "2025-11",
-    "src": "images/trip/cover/cologne-dusseldorf.jpg",
-    "href": "trips/article.html?post=cologne-dusseldorf",
+    "src": "images/trip/cover/cologne-dusseldorf.webp",
+    "href": "trips/cologne-dusseldorf.html",
     "category": "travel"
   },
   {
