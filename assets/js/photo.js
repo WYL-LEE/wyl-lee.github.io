@@ -6,10 +6,12 @@ const photoAlbums = document.querySelector("#photo-albums");
 const photoAlbum = document.querySelector("#photo-album");
 const photoTitle = document.querySelector("#photo-album-title");
 const photoEmpty = document.querySelector("#photo-empty");
+const photoAutoscrollButton = document.querySelector("#photo-autoscroll");
 const albumButtons = [...photoAlbums.querySelectorAll("[data-album]")];
 const phoneWidth = matchMedia("(max-width: 600px)");
 const tabletWidth = matchMedia("(max-width: 1024px)");
 let activeAlbum = "";
+let phoneAutoscroll = false;
 let photoLoadState = "loading";
 let filmIndex = 0;
 
@@ -104,6 +106,12 @@ function renderFilmGallery() {
   photoTitle.textContent = button.querySelector("span").dataset[lang];
   const photos = albumPhotos();
   photoEmpty.hidden = photos.length > 0;
+  const isPhoneAlbum = activeAlbum === "phone";
+  const autoscroll = isPhoneAlbum && phoneAutoscroll;
+  photoAutoscrollButton.hidden = !isPhoneAlbum || photos.length === 0;
+  photoAutoscrollButton.textContent = filmLabel("自動滾動", "Auto-scroll");
+  photoAutoscrollButton.setAttribute("aria-pressed", String(autoscroll));
+  filmGallery.toggleAttribute("data-autoscroll", autoscroll);
   if (activeAlbum === "film" && photoLoadState === "loading") {
     photoEmpty.textContent = filmLabel("底片照片載入中…", "Loading film photos…");
   } else if (activeAlbum === "film" && photoLoadState === "failed") {
@@ -111,11 +119,11 @@ function renderFilmGallery() {
   } else {
     photoEmpty.textContent = filmLabel("照片整理中", "Photos coming soon");
   }
-  if (activeAlbum === "phone") {
+  if (isPhoneAlbum && !autoscroll) {
     filmGallery.replaceChildren(...photos.map((photo, index) => createPhotoTile(photo, index, false, index < 2)));
     return;
   }
-  const count = phoneWidth.matches ? 2 : tabletWidth.matches ? 3 : 4;
+  const count = phoneWidth.matches ? 2 : tabletWidth.matches && !isPhoneAlbum ? 3 : 4;
   const columns = Array.from({ length: Math.min(count, photos.length) }, () => []);
   photos.forEach((photo, index) => columns[index % count].push({ photo, index }));
   filmGallery.replaceChildren(...columns.map((entries) => {
@@ -198,6 +206,11 @@ filmGallery.addEventListener("touchmove", (event) => {
 
 filmGallery.addEventListener("touchend", finishPhotoTouch);
 filmGallery.addEventListener("touchcancel", finishPhotoTouch);
+
+photoAutoscrollButton.onclick = () => {
+  phoneAutoscroll = !phoneAutoscroll;
+  renderFilmGallery();
+};
 
 for (const breakpoint of [phoneWidth, tabletWidth]) {
   breakpoint.addEventListener("change", renderFilmGallery);
