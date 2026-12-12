@@ -1,1 +1,132 @@
-[]
+[
+  {
+    "zh": "柏林風箏節",
+    "en": "Festival der Riesendrachen",
+    "tag": "2025.09.27",
+    "head": {
+      "zh": "Tempelhofer Feld",
+      "en": "Tempelhofer Feld"
+    },
+    "desc": {
+      "zh": "2025.09.27",
+      "en": "2025.09.27"
+    }
+  },
+  {
+    "zh": "柏林光影節",
+    "en": "Festival of Lights",
+    "tag": "2025.10.08–15",
+    "head": {
+      "zh": "Festival of Lights",
+      "en": "Festival of Lights"
+    },
+    "desc": {
+      "zh": "2025.10.08–15",
+      "en": "2025.10.08–15"
+    }
+  },
+  {
+    "zh": "柏林爵士音樂節",
+    "en": "Jazzfest Berlin",
+    "tag": "2025.10.30–11.02",
+    "head": {
+      "zh": "Jazzfest Berlin",
+      "en": "Jazzfest Berlin"
+    },
+    "desc": {
+      "zh": "2025.10.30–11.02",
+      "en": "2025.10.30–11.02"
+    }
+  },
+  {
+    "zh": "萬聖節",
+    "en": "Halloween",
+    "tag": "2025.10.31",
+    "head": {
+      "zh": "Halloween",
+      "en": "Halloween"
+    },
+    "desc": {
+      "zh": "2025.10.31",
+      "en": "2025.10.31"
+    }
+  },
+  {
+    "zh": "聖誕市集",
+    "en": "Christmas Markets",
+    "tag": "2025.11–12",
+    "head": {
+      "zh": "Weihnachtsmärkte",
+      "en": "Weihnachtsmärkte"
+    },
+    "desc": {
+      "zh": "2025.11–12",
+      "en": "2025.11–12"
+    }
+  },
+  {
+    "zh": "五一勞動節",
+    "en": "May Day",
+    "tag": "2026.05.01",
+    "head": {
+      "zh": "Erster Mai",
+      "en": "Erster Mai"
+    },
+    "desc": {
+      "zh": "2026.05.01",
+      "en": "2026.05.01"
+    }
+  },
+  {
+    "zh": "夏日露天電影院",
+    "en": "Open Air Cinema",
+    "tag": "2026.05–09",
+    "head": {
+      "zh": "Freiluftkino",
+      "en": "Freiluftkino"
+    },
+    "desc": {
+      "zh": "2026.05–09",
+      "en": "2026.05–09"
+    }
+  },
+  {
+    "zh": "柏林文化嘉年華",
+    "en": "Karneval der Kulturen",
+    "tag": "2026.05.22–25",
+    "head": {
+      "zh": "Karneval der Kulturen",
+      "en": "Karneval der Kulturen"
+    },
+    "desc": {
+      "zh": "2026.05.22–25",
+      "en": "2026.05.22–25"
+    }
+  },
+  {
+    "zh": "柏林音樂節",
+    "en": "Fête de la Musique",
+    "tag": "2026.06.21",
+    "head": {
+      "zh": "Fête de la Musique",
+      "en": "Fête de la Musique"
+    },
+    "desc": {
+      "zh": "2026.06.21",
+      "en": "2026.06.21"
+    }
+  },
+  {
+    "zh": "柏林同志大遊行",
+    "en": "Christopher Street Day (CSD)",
+    "tag": "2026.07.25",
+    "head": {
+      "zh": "Berlin Pride",
+      "en": "Berlin Pride"
+    },
+    "desc": {
+      "zh": "2026.07.25",
+      "en": "2026.07.25"
+    }
+  }
+]
