@@ -7,6 +7,20 @@
   const space = document.createElement("div");
   space.style.height = "clamp(65px,7vw,110px)";
   home.append(space);
+  const footer = document.querySelector("footer");
+  const style = document.createElement("style");
+  style.textContent = `
+    #home .quick, #home .flip {
+      position:relative; z-index:7;
+    }
+    #home .quick { pointer-events:none }
+    #home .quick a { pointer-events:auto }
+    body:has(#home.on) footer {
+      position:relative; z-index:7; pointer-events:none;
+      text-shadow:0 0 4px var(--bg),0 0 8px var(--bg);
+    }
+  `;
+  document.head.append(style);
   canvas.style.cssText =
     "position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:5";
   document.body.append(canvas);
@@ -56,9 +70,13 @@
       ),
     )
     .then((a) => (images = a.filter(Boolean)));
+  function floorHeight() {
+    return Math.max(document.documentElement.clientHeight,
+      Math.ceil((footer || space).getBoundingClientRect().bottom + scrollY));
+  }
   function size() {
     w = document.documentElement.clientWidth;
-    h = Math.ceil(space.getBoundingClientRect().bottom + scrollY);
+    h = floorHeight();
     canvas.style.height = h + "px";
     canvas.hidden = false;
     const d = Math.min(devicePixelRatio || 1, 2);
@@ -252,6 +270,18 @@
       active = false;
     } else loop();
   }
+  let resizeTimer;
+  function resize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (home.classList.contains("on") && w &&
+          (w !== document.documentElement.clientWidth || h !== floorHeight())) start();
+    }, 150);
+  }
+  addEventListener("resize", resize);
+  const observer = new ResizeObserver(resize);
+  observer.observe(home);
+  observer.observe(document.body);
   addEventListener("hashchange", () => {
     if (home.classList.contains("on")) start();
     else {
