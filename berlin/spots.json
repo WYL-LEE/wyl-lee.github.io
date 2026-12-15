@@ -1,1 +1,106 @@
-[]
+[
+  {
+    "zh": "魔鬼山",
+    "en": "Teufelsberg",
+    "lat": 52.4972222,
+    "lng": 13.241111,
+    "href": "https://maps.app.goo.gl/RhKNUT4P2whUjRLd6",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "蔡司大天文館",
+    "en": "Zeiss-Großplanetarium",
+    "lat": 52.5430409,
+    "lng": 13.4280201,
+    "href": "https://maps.app.goo.gl/E7Aa7J3T1vbmetmU9",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "米格爾湖",
+    "en": "Müggelsee · Spreetunnel Friedrichshagen",
+    "lat": 52.4448517,
+    "lng": 13.6260483,
+    "href": "https://maps.app.goo.gl/PBX5ZAXx3wYCJvT96",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "滕珀爾霍夫公園",
+    "en": "Tempelhofer Feld",
+    "lat": 52.4748569,
+    "lng": 13.4005926,
+    "href": "https://maps.app.goo.gl/huVXyc3Wgw9YLWVk6",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "東邊畫廊",
+    "en": "East Side Gallery",
+    "lat": 52.5050224,
+    "lng": 13.4396952,
+    "href": "https://maps.app.goo.gl/5uU94VWYXH6GDvm87",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "世界花園",
+    "en": "Gärten der Welt",
+    "lat": 52.5379611,
+    "lng": 13.5692782,
+    "href": "https://maps.app.goo.gl/1jgY4Jc6gJxwLKMx8",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "九號市場",
+    "en": "Markthalle Neun",
+    "lat": 52.502135,
+    "lng": 13.4315988,
+    "href": "https://maps.app.goo.gl/Chg6F4e1SiTvw7uu7",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "Holzmarkt",
+    "en": "Holzmarkt",
+    "lat": 52.5115435,
+    "lng": 13.4268549,
+    "href": "https://maps.app.goo.gl/uFU2DPftra2yzq92A",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "地點 9",
+    "en": "Spot 9",
+    "href": "https://maps.app.goo.gl/K8ngREVFb3cuVAwt9",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "地點 10",
+    "en": "Spot 10",
+    "href": "https://maps.app.goo.gl/NRbm1FL1XMGVxbdB9",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "地點 11",
+    "en": "Spot 11",
+    "href": "https://maps.app.goo.gl/BabYVCrT4qurEsCL6",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "地點 12",
+    "en": "Spot 12",
+    "href": "https://maps.app.goo.gl/yiScR4bixPCgF61h7",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "夏洛滕堡宮",
+    "en": "Schloss Charlottenburg",
+    "lat": 52.5209319,
+    "lng": 13.2956165,
+    "href": "https://maps.app.goo.gl/FDmsiyfDz7DF8mKm7",
+    "tag": "Google Maps ↗"
+  },
+  {
+    "zh": "柏林圍牆公園",
+    "en": "Mauerpark",
+    "lat": 52.5420022,
+    "lng": 13.4021371,
+    "href": "https://maps.app.goo.gl/w7pSTpVqYaxEBSAb9",
+    "tag": "Google Maps ↗"
+  }
+]
