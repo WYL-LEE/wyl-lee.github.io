@@ -311,7 +311,7 @@ body:has(#spot-card[open]){overflow:hidden}
    const sortNames=new Intl.Collator('zh-Hant',{numeric:true,sensitivity:'base'});
    for(const spot of spots){
      if(!spot.folder)continue;
-     const prefix='/images/berlin/spots/'+spot.folder+'/';
+     const prefix='/images/berlin/points/'+spot.folder+'/';
      const auto=paths.filter(p=>typeof p==='string'&&p.startsWith(prefix)&&/^[^./][^/]*\.(?:jpe?g|png|webp|avif|gif)$/i.test(p.slice(prefix.length)))
        .sort(sortNames.compare).map(p=>p.slice(1).split('/').map(encodeURIComponent).join('/'));
      spot.photos=[...new Set([...(spot.photos||[]).filter(Boolean),...auto])];

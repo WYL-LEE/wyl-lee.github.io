@@ -1,5 +1,5 @@
 ---
 layout: null
 ---
-{% assign photos = site.static_files | where_exp: "file", "file.path contains '/images/berlin/spots/'" %}
+{% assign photos = site.static_files | where_exp: "file", "file.path contains '/images/berlin/points/'" %}
 {{ photos | map: "path" | jsonify }}
