@@ -5,7 +5,12 @@
     "lat": 52.4972222,
     "lng": 13.241111,
     "href": "https://maps.app.goo.gl/RhKNUT4P2whUjRLd6",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "蔡司大天文館",
@@ -13,7 +18,12 @@
     "lat": 52.5430409,
     "lng": 13.4280201,
     "href": "https://maps.app.goo.gl/E7Aa7J3T1vbmetmU9",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "米格爾湖",
@@ -21,7 +31,12 @@
     "lat": 52.4448517,
     "lng": 13.6260483,
     "href": "https://maps.app.goo.gl/PBX5ZAXx3wYCJvT96",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "滕珀爾霍夫公園",
@@ -29,7 +44,12 @@
     "lat": 52.4748569,
     "lng": 13.4005926,
     "href": "https://maps.app.goo.gl/huVXyc3Wgw9YLWVk6",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "東邊畫廊",
@@ -37,7 +57,12 @@
     "lat": 52.5050224,
     "lng": 13.4396952,
     "href": "https://maps.app.goo.gl/5uU94VWYXH6GDvm87",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "世界花園",
@@ -45,7 +70,12 @@
     "lat": 52.5379611,
     "lng": 13.5692782,
     "href": "https://maps.app.goo.gl/1jgY4Jc6gJxwLKMx8",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "九號市場",
@@ -53,15 +83,25 @@
     "lat": 52.502135,
     "lng": 13.4315988,
     "href": "https://maps.app.goo.gl/Chg6F4e1SiTvw7uu7",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
-    "zh": "Holzmarkt",
+    "zh": "霍爾茨市集",
     "en": "Holzmarkt",
     "lat": 52.5115435,
     "lng": 13.4268549,
     "href": "https://maps.app.goo.gl/uFU2DPftra2yzq92A",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "柏林大教堂",
@@ -69,7 +109,12 @@
     "href": "https://maps.app.goo.gl/K8ngREVFb3cuVAwt9",
     "tag": "Google Maps ↗",
     "lat": 52.519167,
-    "lng": 13.401111
+    "lng": 13.401111,
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "洪堡海恩防空砲塔",
@@ -77,7 +122,12 @@
     "href": "https://maps.app.goo.gl/NRbm1FL1XMGVxbdB9",
     "tag": "Google Maps ↗",
     "lat": 52.5474939,
-    "lng": 13.3850835
+    "lng": 13.3850835,
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "布蘭登堡門",
@@ -85,7 +135,12 @@
     "href": "https://maps.app.goo.gl/BabYVCrT4qurEsCL6",
     "tag": "Google Maps ↗",
     "lat": 52.516272,
-    "lng": 13.377722
+    "lng": 13.377722,
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "西方百貨公司",
@@ -93,7 +148,12 @@
     "href": "https://maps.app.goo.gl/yiScR4bixPCgF61h7",
     "tag": "Google Maps ↗",
     "lat": 52.50159,
-    "lng": 13.340952
+    "lng": 13.340952,
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "夏洛滕堡宮",
@@ -101,7 +161,12 @@
     "lat": 52.5209319,
     "lng": 13.2956165,
     "href": "https://maps.app.goo.gl/FDmsiyfDz7DF8mKm7",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   },
   {
     "zh": "柏林圍牆公園",
@@ -109,6 +174,11 @@
     "lat": 52.5420022,
     "lng": 13.4021371,
     "href": "https://maps.app.goo.gl/w7pSTpVqYaxEBSAb9",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "photos": [],
+    "note": {
+      "zh": "",
+      "en": ""
+    }
   }
 ]
