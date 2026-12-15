@@ -80,16 +80,20 @@
     "lng": 13.3850835
   },
   {
-    "zh": "地點 11",
-    "en": "Spot 11",
+    "zh": "布蘭登堡門",
+    "en": "Brandenburger Tor",
     "href": "https://maps.app.goo.gl/BabYVCrT4qurEsCL6",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "lat": 52.516272,
+    "lng": 13.377722
   },
   {
-    "zh": "地點 12",
-    "en": "Spot 12",
+    "zh": "西方百貨公司",
+    "en": "Kaufhaus des Westens",
     "href": "https://maps.app.goo.gl/yiScR4bixPCgF61h7",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "lat": 52.50159,
+    "lng": 13.340952
   },
   {
     "zh": "夏洛滕堡宮",
