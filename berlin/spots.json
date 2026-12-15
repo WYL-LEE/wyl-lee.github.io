@@ -11,7 +11,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "teufelsberg"
+    "photoName": "teufelsberg"
   },
   {
     "zh": "蔡司大天文館",
@@ -25,7 +25,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "planetarium"
+    "photoName": "planetarium"
   },
   {
     "zh": "米格爾湖",
@@ -39,7 +39,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "muggelsee"
+    "photoName": "muggelsee"
   },
   {
     "zh": "滕珀爾霍夫公園",
@@ -53,7 +53,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "tempelhof"
+    "photoName": "tempelhof"
   },
   {
     "zh": "東邊畫廊",
@@ -67,7 +67,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "eastsidegallery"
+    "photoName": "eastsidegallery"
   },
   {
     "zh": "世界花園",
@@ -81,7 +81,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "garten"
+    "photoName": "garten"
   },
   {
     "zh": "九號市場",
@@ -95,7 +95,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "markthalle"
+    "photoName": "markthalle"
   },
   {
     "zh": "霍爾茨市集",
@@ -109,7 +109,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "holzmarkt"
+    "photoName": "holzmarkt"
   },
   {
     "zh": "柏林大教堂",
@@ -123,7 +123,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "dom"
+    "photoName": "dom"
   },
   {
     "zh": "洪堡海恩防空砲塔",
@@ -137,7 +137,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "humboldthain"
+    "photoName": "humboldthain"
   },
   {
     "zh": "布蘭登堡門",
@@ -151,7 +151,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "brandenburg"
+    "photoName": "brandenburg"
   },
   {
     "zh": "西方百貨公司",
@@ -165,7 +165,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "kadewe"
+    "photoName": "kadewe"
   },
   {
     "zh": "夏洛滕堡宮",
@@ -179,7 +179,7 @@
       "zh": "",
       "en": ""
     },
-    "folder": "charlottenburg"
+    "photoName": "charlottenburg"
   },
   {
     "zh": "柏林圍牆公園",
@@ -193,6 +193,6 @@
       "zh": "",
       "en": ""
     },
-    "folder": "mauerpark"
+    "photoName": "mauerpark"
   }
 ]
