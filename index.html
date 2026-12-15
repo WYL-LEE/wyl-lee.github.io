@@ -145,7 +145,7 @@
 <a class="berlin-cover" href="#berlinFriends"><img src="images/berlin/covers/berlincover-6.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span data-zh="那些我和朋友一起去的地方" data-en="Places I Visited with Friends"></span></a>
 </div></section>
 <section class="view" id="berlinFood"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我吃過的豪食" data-en="All the Good Food I Ate"></h2><div class="shop-carousel" id="shop-carousel"><button class="shop-arrow" id="shop-prev" aria-label="Previous group">‹</button><div class="shop-track" id="shop-track"></div><button class="shop-arrow" id="shop-next" aria-label="Next group">›</button></div><div class="shop-dots" id="shop-dots"></div><dialog id="shop-modal" aria-label="Food details"><button type="button" class="shop-close" aria-label="Close">×</button><div class="shop-modal-nav"><button type="button" id="shop-modal-prev" aria-label="Previous">‹</button><div class="shop-detail" id="shop-detail"></div><button type="button" id="shop-modal-next" aria-label="Next">›</button></div></dialog></section>
-<section class="view" id="berlinSpots"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我存在地圖上的點點" data-en="All the Pins on My Map"></h2><div class="grid" data-cat="berlinSpots"></div><p class="box" data-t="berlinPending"></p></section>
+<section class="view" id="berlinSpots"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我存在地圖上的點點" data-en="All the Pins on My Map"></h2><div id="pinmap" hidden></div><div id="pinlinks"></div><p class="box" data-t="berlinPending"></p></section>
 <section class="view" id="berlinNotes"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我拍下來但捨不得刪掉的照片" data-en="Photos I Couldn't Bring Myself to Delete"></h2><div class="grid" data-cat="berlinNotes"></div><p class="box" data-t="berlinPending"></p></section>
 <section class="view" id="berlinFestivals"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我參加過的節日" data-en="Festivals I’ve Been To"></h2><div class="grid" data-cat="berlinFestivals"></div><p class="box" data-t="berlinPending"></p></section>
 <section class="view" id="berlinCorners"><a class="berlin-back" href="#berlin" data-zh="← 返回柏林" data-en="← Back to Berlin"></a><h2 data-zh="那些我想記住的小角落" data-en="Little Corners I Want to Remember"></h2><div class="grid" data-cat="berlinCorners"></div><p class="box" data-t="berlinPending"></p></section>
@@ -225,5 +225,51 @@ document.getElementById("lang").addEventListener("click",()=>{renderDetail();doc
 </script>
 <script>
 (function(){const notes=[["行前準備","Before departure","申請、簽證、文件、行李","Application, visa, documents, packing","✈","#ff9b3d"],["住宿生活","Housing","學生宿舍、租屋、搬家","Dorms, renting, moving","⌂","#ffe14d"],["德國生存指南","Living in Germany","銀行、保險、地址登記、交通","Banking, insurance, registration, transport","🚋","#aac738"],["交換學習","Studying abroad","ASH Berlin、選課、德文課","ASH Berlin, courses, German classes","📚","#5cc8ff"],["生活開銷","Living costs","房租、伙食、日常消費","Rent, food, daily expenses","€","#5df2c0"],["交換結束","Before leaving","退租、退保、離境手續","Moving out, insurance, departure","✈","#3886c7"],["交換心得","Reflections","交換生活、經驗與反思","Exchange life and reflections","♡","#e98b9c"]];const index=document.getElementById("ex-index"),article=document.getElementById("ex-article");let active=-1;function draw(){const en=typeof lang!=="undefined"&&lang==="en";index.replaceChildren();notes.forEach((n,i)=>{const b=document.createElement("button");b.className="ex-note";b.style.setProperty("--tab",n[5]);b.innerHTML="<span>0"+(i+1)+"</span><strong>"+n[en?1:0]+"</strong><small>"+n[en?3:2]+"</small><i>"+n[4]+"</i>";b.onclick=()=>open(i);index.append(b);});index.hidden=active!==-1;article.hidden=active===-1;if(active!==-1){const n=notes[active];article.replaceChildren();const back=document.createElement("button");back.textContent=en?"← Index":"← 返回目錄";back.onclick=()=>open(-1);const h=document.createElement("h2");h.textContent=n[en?1:0];const p=document.createElement("p");p.textContent=n[en?3:2];const pending=document.createElement("p");pending.textContent=en?"Notes coming soon.":"筆記整理中，敬請期待！";article.append(back,h,p,pending);const id=["preparation","housing","germany","study","expenses","departure","reflection"][active];fetch("exchange/"+id+".md").then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>{if(!pending.isConnected)return;pending.replaceChildren();for(const line of s.split(/\r?\n/)){if(!line.trim())continue;const m=line.match(/^(#{1,6})\s+(.*)$/);const el=document.createElement(m?"h3":"div");el.textContent=m?m[2]:line;el.style.margin="0.7em 0";pending.append(el);}}).catch(()=>{});}}function open(i){active=i;draw();if(i!==-1){article.style.animation="none";void article.offsetWidth;article.style.animation="";}}document.getElementById("lang").addEventListener("click",()=>queueMicrotask(draw));draw();})();
-</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="assets/js/travel.js?v=5"></script><script src="assets/js/mobile.js?v=1"></script><script src="assets/js/rain.js?v=6"></script></body>
+</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="assets/js/travel.js?v=5"></script><script src="assets/js/mobile.js?v=1"></script><script src="assets/js/rain.js?v=6"></script><style>
+#pinmap{height:clamp(310px,49vh,560px);border-radius:22px;isolation:isolate;margin:1em 0}
+#pinlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+#pinlinks a{display:flex;gap:12px;align-items:center;padding:12px 14px;background:#fff9eb;color:#493528;border-radius:18px;text-decoration:none}
+#pinlinks a:hover,#pinlinks a:focus-visible{background:#ffe9a9}
+#pinlinks small{display:block;line-height:1.35}
+#pinlinks span:last-child{margin-left:auto}
+#pinlinks b,.berlin-pin{background:#ffcb56;color:#493528;border:2px solid #493528;border-radius:50%;text-align:center;font:bold 14px/30px system-ui;min-width:34px;height:34px;box-sizing:border-box}
+#pinlinks b.unplaced{background:transparent;border-style:dashed}
+</style>
+<script>
+(async()=>{
+ const panel=document.querySelector('#berlinSpots'), box=document.querySelector('#pinmap'), links=document.querySelector('#pinlinks');
+ const spots=await fetch('berlin/spots.json').then(r=>r.json()).catch(()=>[]);
+ const points=[];
+ let map;
+ function show(){
+   if(!box.offsetWidth && !panel.offsetWidth) return;
+   if(!window.L || !points.length)return;
+   if(map){map.invalidateSize();return}
+   box.hidden=false;
+   map=L.map(box,{scrollWheelZoom:false});
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+   for(const {pos,n,a} of points){
+     const popup=a.cloneNode(true);
+     popup.textContent=a.title+' · Google Maps ↗';
+     L.marker(pos,{title:a.title,icon:L.divIcon({className:'berlin-pin',html:String(n),iconSize:[34,34]})}).addTo(map).bindPopup(popup);
+   }
+   map.fitBounds(points.map(p=>p.pos),{padding:[30,30],maxZoom:15});
+ }
+ spots.forEach(({zh,en,href,lat,lng},i)=>{
+   const a=document.createElement('a'),n=i+1;
+   a.href=href;a.target='_blank';a.rel='noopener noreferrer';
+   const located=Number.isFinite(lat)&&Number.isFinite(lng);
+   a.title=located?[...new Set([zh,en])].join(' · '):'Google Maps '+n;
+   a.innerHTML='<b></b><span><strong></strong><small></small></span><span>↗</span>';
+   a.firstChild.textContent=n;
+   a.querySelector('strong').textContent=located?zh:'Google Maps';
+   a.querySelector('small').textContent=located&&zh!==en?en:'';
+   if(located)points.push({pos:[lat,lng],n,a});
+   else a.firstChild.className='unplaced';
+   links.append(a);
+ });
+ new ResizeObserver(show).observe(panel);
+ show();
+})();
+</script></body>
 </html>
