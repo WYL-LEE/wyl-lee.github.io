@@ -6,12 +6,14 @@
     "lng": 13.241111,
     "href": "https://maps.app.goo.gl/RhKNUT4P2whUjRLd6",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint7.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "teufelsberg"
+    "photoName": "berlinpoint7"
   },
   {
     "zh": "蔡司大天文館",
@@ -20,12 +22,14 @@
     "lng": 13.4280201,
     "href": "https://maps.app.goo.gl/E7Aa7J3T1vbmetmU9",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint10.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "planetarium"
+    "photoName": "berlinpoint10"
   },
   {
     "zh": "米格爾湖",
@@ -34,12 +38,14 @@
     "lng": 13.6260483,
     "href": "https://maps.app.goo.gl/PBX5ZAXx3wYCJvT96",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint1.jpg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "muggelsee"
+    "photoName": "berlinpoint1"
   },
   {
     "zh": "滕珀爾霍夫公園",
@@ -48,12 +54,14 @@
     "lng": 13.4005926,
     "href": "https://maps.app.goo.gl/huVXyc3Wgw9YLWVk6",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint13.jpg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "tempelhof"
+    "photoName": "berlinpoint13"
   },
   {
     "zh": "東邊畫廊",
@@ -62,12 +70,14 @@
     "lng": 13.4396952,
     "href": "https://maps.app.goo.gl/5uU94VWYXH6GDvm87",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint5.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "eastsidegallery"
+    "photoName": "berlinpoint5"
   },
   {
     "zh": "世界花園",
@@ -76,12 +86,14 @@
     "lng": 13.5692782,
     "href": "https://maps.app.goo.gl/1jgY4Jc6gJxwLKMx8",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint2.jpg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "garten"
+    "photoName": "berlinpoint2"
   },
   {
     "zh": "九號市場",
@@ -90,12 +102,14 @@
     "lng": 13.4315988,
     "href": "https://maps.app.goo.gl/Chg6F4e1SiTvw7uu7",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint6.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "markthalle"
+    "photoName": "berlinpoint6"
   },
   {
     "zh": "霍爾茨市集",
@@ -104,12 +118,14 @@
     "lng": 13.4268549,
     "href": "https://maps.app.goo.gl/uFU2DPftra2yzq92A",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint4.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "holzmarkt"
+    "photoName": "berlinpoint4"
   },
   {
     "zh": "柏林大教堂",
@@ -118,12 +134,14 @@
     "tag": "Google Maps ↗",
     "lat": 52.519167,
     "lng": 13.401111,
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint14.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "dom"
+    "photoName": "berlinpoint14"
   },
   {
     "zh": "洪堡海恩防空砲塔",
@@ -132,12 +150,14 @@
     "tag": "Google Maps ↗",
     "lat": 52.5474939,
     "lng": 13.3850835,
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint8.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "humboldthain"
+    "photoName": "berlinpoint8"
   },
   {
     "zh": "布蘭登堡門",
@@ -146,12 +166,14 @@
     "tag": "Google Maps ↗",
     "lat": 52.516272,
     "lng": 13.377722,
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint3.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "brandenburg"
+    "photoName": "berlinpoint3"
   },
   {
     "zh": "西方百貨公司",
@@ -160,12 +182,14 @@
     "tag": "Google Maps ↗",
     "lat": 52.50159,
     "lng": 13.340952,
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint11.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "kadewe"
+    "photoName": "berlinpoint11"
   },
   {
     "zh": "夏洛滕堡宮",
@@ -174,12 +198,14 @@
     "lng": 13.2956165,
     "href": "https://maps.app.goo.gl/FDmsiyfDz7DF8mKm7",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint9.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "charlottenburg"
+    "photoName": "berlinpoint9"
   },
   {
     "zh": "柏林圍牆公園",
@@ -188,11 +214,13 @@
     "lng": 13.4021371,
     "href": "https://maps.app.goo.gl/w7pSTpVqYaxEBSAb9",
     "tag": "Google Maps ↗",
-    "photos": [],
+    "photos": [
+      "images/berlin/points/berlinpoint12.jpeg"
+    ],
     "note": {
       "zh": "",
       "en": ""
     },
-    "photoName": "mauerpark"
+    "photoName": "berlinpoint12"
   }
 ]
