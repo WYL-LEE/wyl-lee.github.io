@@ -276,15 +276,21 @@ document.getElementById("lang").addEventListener("click",()=>{renderDetail();doc
 #pinlinks button:before,#spot-name:before{content:"";display:inline-block;flex:none;width:15px;height:15px;border-radius:47% 53% 43% 57%;background:#ffcb56;border:2px solid #493528}
 #pinreset{padding:4px 15px;white-space:nowrap}
 .pinbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:#fff9eb;font-size:.9rem}
-#spot-card{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(92vw,620px);max-height:90dvh;background:#fff9eb;color:#493528;border:3px solid #493528;box-shadow:6px 8px #39251f77;border-radius:24px;padding:0;overflow:auto;overscroll-behavior:contain;text-align:left;line-height:1.55}
+#spot-card{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(92vw,620px,max(320px,calc(90dvh - 212px)));max-height:90dvh;background:#fff9eb;color:#493528;border:3px solid #493528;box-shadow:6px 8px #39251f77;border-radius:24px;padding:0;overflow:auto;overscroll-behavior:contain;text-align:left;line-height:1.55}
 #spot-card::backdrop{background:#2f1c14a6}
 body:has(#spot-card[open]){overflow:hidden}
-#spot-card article{position:relative;padding:clamp(12px,2vw,20px)}
+#spot-card article{position:relative;padding:0 0 18px}
+#spot-card .spot-row,#spot-card #spot-note{margin-inline:clamp(14px,3vw,24px)}
+#spot-card.zoomed{width:min(94vw,92dvh);max-height:94dvh;background:transparent}
+#spot-card.zoomed article{padding:0}
+#spot-card.zoomed .spot-row,#spot-card.zoomed #spot-note{display:none}
+#spot-card.zoomed #spot-media img{cursor:zoom-out!important}
 #spot-card button{position:absolute;width:40px;height:40px;display:grid;place-content:center;font:26px Arial;padding:0;z-index:2}
 #spot-card [hidden]{display:none!important}
 #spot-close{right:7px;top:7px}
-#spot-media{position:relative;overflow:hidden;border-radius:14px;background:#fff6e2;touch-action:pan-y;aspect-ratio:3/2;max-height:46dvh;margin:auto}
-#spot-media img{display:block;width:100%;height:100%;object-fit:contain}
+#spot-media{position:relative;overflow:hidden;width:100%;aspect-ratio:1/1;margin:0;padding:0;touch-action:pan-y}
+#spot-media img{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;margin:0;border:0;border-radius:0;padding:0;cursor:zoom-in!important}
+#spot-media img:focus-visible{outline:3px solid #ffcb56;outline-offset:-4px}
 #spot-media button{top:calc(50% - 20px)}
 #spot-prev{left:7px}#spot-next{right:7px}
 #spot-count{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);background:#36241bc9;color:white;border-radius:20px;padding:2px 12px;font-size:14px}
@@ -385,8 +391,16 @@ body:has(#spot-card[open]){overflow:hidden}
    fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(base));
    photos=Array.isArray(s.photos)?s.photos.filter(Boolean):[];
    img.alt=s.zh+' · '+s.en;
+   card.classList.remove('zoomed');
+   img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-pressed','false');
+   img.setAttribute('aria-label',img.alt+' · '+(english?'Toggle zoom':'切換照片大小'));
    index=0;slide(0);card.showModal();card.scrollTop=0;
  }
+ img.onclick=()=>{
+   img.setAttribute('aria-pressed',String(card.classList.toggle('zoomed')));
+   card.scrollTop=0;
+ };
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};
  q('#spot-close').onclick=()=>card.close();
  card.onclick=e=>{if(e.target===card)card.close()};
  card.onclose=()=>focusBack?.focus({preventScroll:true});
