@@ -253,7 +253,13 @@ document.getElementById("lang").addEventListener("click",()=>{renderDetail();doc
 #berlin-paper{pointer-events:auto;user-select:none}
 #berlin-paper [data-place]{pointer-events:bounding-box}
 #berlin-paper [data-place],#berlin-plane{cursor:pointer}
-#berlin-paper .spot-dot path{transition:fill .16s}
+#berlin-paper .spot-dot path{transition:fill .16s;pointer-events:none}
+#berlin-paper .spot-dot{pointer-events:none}
+#berlin-paper .spot-dot circle{pointer-events:all;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+ #berlin-paper .spot-dot.hot path{animation:berlinHop .34s ease-in-out 1}
+ @keyframes berlinHop{0%,100%{translate:0 0}42%{translate:0 var(--lift,-4px)}}
+}
 #berlin-paper .hot path{fill:#ff9b45}
 #berlin-paper .hot text{fill:#a33c14}
 #berlin-plane{transform-box:fill-box}
@@ -304,6 +310,16 @@ body:has(#spot-card[open]){overflow:hidden}
  const areas=['Grunewald','Prenzlauer Berg','Friedrichshagen','Tempelhof','Friedrichshain','Marzahn','Kreuzberg','Friedrichshain','Mitte','Gesundbrunnen','Mitte','Schöneberg','Charlottenburg','Prenzlauer Berg'];
  const labels=[...svg.querySelectorAll('.spot-label')],dots=[...svg.querySelectorAll('.spot-dot')];
  const plane=q('#berlin-plane'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ // Keep the hit area stationary while the artwork rises vertically.
+ dots.forEach(dot=>{
+   const shape=dot.firstElementChild;
+   const parts=dot.getAttribute('transform').split(' rotate');
+   dot.setAttribute('transform',parts[0]);
+   if(parts[1])shape.setAttribute('transform','rotate'+parts[1]);
+   const hit=document.createElementNS(svg.namespaceURI,'circle');
+   hit.setAttribute('r','16');hit.setAttribute('fill','transparent');
+   dot.append(hit);
+ });
  const base=svg.cloneNode(true);
  base.removeAttribute('id');
  base.setAttribute('width','720');base.setAttribute('height','480');
@@ -377,7 +393,13 @@ body:has(#spot-card[open]){overflow:hidden}
    q('#pinlinks').append(b);
    if(labels[i]){labels[i].children[0].textContent=s.zh;labels[i].children[1].textContent=s.en}
    const group=[b,labels[i],dots[i]].filter(Boolean);
-   const light=on=>group.forEach(el=>el.classList.toggle('hot',on));
+   const light=on=>{
+     if(on && dots[i]){
+       const scale=svg.getScreenCTM()?.a||1;
+       dots[i].style.setProperty('--lift',-Math.min(6,4/scale)+'px');
+     }
+     group.forEach(el=>el.classList.toggle('hot',on));
+   };
    for(const el of group){
      el.onmouseenter=()=>light(true);el.onmouseleave=()=>light(false);
      el.onclick=()=>open(i,b);
