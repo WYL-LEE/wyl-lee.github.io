@@ -305,7 +305,20 @@ body:has(#spot-card[open]){overflow:hidden}
 <p id="spot-note"></p><div id="spot-bottom" class="spot-row"><span></span><a target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
 </article></dialog><script>(async()=>{
  const q=s=>document.querySelector(s),panel=q('#berlinSpots'),box=q('#pinmap'),svg=q('#berlin-paper'),card=q('#spot-card'),media=q('#spot-media'),img=media.querySelector('img');
- const spots=await fetch('berlin/spots.json').then(r=>r.json()).catch(()=>[]);
+ const spots=await fetch('berlin/spots.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]);
+ function addSpotPhotos(spots,paths){
+   if(!Array.isArray(paths))return;
+   const sortNames=new Intl.Collator('zh-Hant',{numeric:true,sensitivity:'base'});
+   for(const spot of spots){
+     if(!spot.folder)continue;
+     const prefix='/images/berlin/spots/'+spot.folder+'/';
+     const auto=paths.filter(p=>typeof p==='string'&&p.startsWith(prefix)&&/^[^./][^/]*\.(?:jpe?g|png|webp|avif|gif)$/i.test(p.slice(prefix.length)))
+       .sort(sortNames.compare).map(p=>p.slice(1).split('/').map(encodeURIComponent).join('/'));
+     spot.photos=[...new Set([...(spot.photos||[]).filter(Boolean),...auto])];
+   }
+ }
+ const paths=await fetch('berlin/spot-photos.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>[]);
+ addSpotPhotos(spots,paths);
  if(!spots.length)return;
  const areas=['Grunewald','Prenzlauer Berg','Friedrichshagen','Tempelhof','Friedrichshain','Marzahn','Kreuzberg','Friedrichshain','Mitte','Gesundbrunnen','Mitte','Schöneberg','Charlottenburg','Prenzlauer Berg'];
  const labels=[...svg.querySelectorAll('.spot-label')],dots=[...svg.querySelectorAll('.spot-dot')];

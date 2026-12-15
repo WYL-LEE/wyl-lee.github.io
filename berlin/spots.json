@@ -10,7 +10,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "teufelsberg"
   },
   {
     "zh": "蔡司大天文館",
@@ -23,7 +24,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "planetarium"
   },
   {
     "zh": "米格爾湖",
@@ -36,7 +38,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "muggelsee"
   },
   {
     "zh": "滕珀爾霍夫公園",
@@ -49,7 +52,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "tempelhof"
   },
   {
     "zh": "東邊畫廊",
@@ -62,7 +66,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "eastsidegallery"
   },
   {
     "zh": "世界花園",
@@ -75,7 +80,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "garten"
   },
   {
     "zh": "九號市場",
@@ -88,7 +94,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "markthalle"
   },
   {
     "zh": "霍爾茨市集",
@@ -101,7 +108,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "holzmarkt"
   },
   {
     "zh": "柏林大教堂",
@@ -114,7 +122,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "dom"
   },
   {
     "zh": "洪堡海恩防空砲塔",
@@ -127,7 +136,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "humboldthain"
   },
   {
     "zh": "布蘭登堡門",
@@ -140,7 +150,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "brandenburg"
   },
   {
     "zh": "西方百貨公司",
@@ -153,7 +164,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "kadewe"
   },
   {
     "zh": "夏洛滕堡宮",
@@ -166,7 +178,8 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "charlottenburg"
   },
   {
     "zh": "柏林圍牆公園",
@@ -179,6 +192,7 @@
     "note": {
       "zh": "",
       "en": ""
-    }
+    },
+    "folder": "mauerpark"
   }
 ]
