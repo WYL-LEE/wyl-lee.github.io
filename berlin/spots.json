@@ -64,16 +64,20 @@
     "tag": "Google Maps ↗"
   },
   {
-    "zh": "地點 9",
-    "en": "Spot 9",
+    "zh": "柏林大教堂",
+    "en": "Berliner Dom",
     "href": "https://maps.app.goo.gl/K8ngREVFb3cuVAwt9",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "lat": 52.519167,
+    "lng": 13.401111
   },
   {
-    "zh": "地點 10",
-    "en": "Spot 10",
+    "zh": "洪堡海恩防空砲塔",
+    "en": "Flakturm Humboldthain",
     "href": "https://maps.app.goo.gl/NRbm1FL1XMGVxbdB9",
-    "tag": "Google Maps ↗"
+    "tag": "Google Maps ↗",
+    "lat": 52.5474939,
+    "lng": 13.3850835
   },
   {
     "zh": "地點 11",
