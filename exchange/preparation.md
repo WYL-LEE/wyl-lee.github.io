@@ -18,17 +18,23 @@ Wohnheim Victor Jara
 [宿舍申請官網 ↗](https://www.stw.berlin/wohnen/wohnheimbewerbung/)
 [住宿平台 ↗](https://www.stw.berlin/en/housing/housing-portal.html)
 ## 限制提領帳戶
-出發前的財力證明
+我選的 Expatrio 方案
 Blocked Account
-準備簽證時，我把限制提領帳戶（Sperrkonto）和日常用來付房租的銀行帳戶分開整理。前者是財力證明的一部分，後者則關係到入住後怎麼繳房租。
+去德國交換前，我申請了 Expatrio Value Package，可以一起辦限制提領帳戶（Sperrkonto）和健康保險。
+限制提領帳戶是我辦簽證時用的財力證明，存進去的錢會按月撥出。Expatrio 也有提供一般銀行帳戶，可以用來收每個月的生活費和日常付款。
+[Expatrio 申請教學 ↗](https://www.willstudy.tw/expatrio-blocked-account/)
 ## 健康保險
-別漏了學校要的保險確認
+健康保險和學校註冊
 Health Insurance
-我那年 ASH Berlin 把健保確認、學期費和 Learning Agreement 的期限都訂在 8 月 15 日。整理入學文件時，我把這三件事記在同一天。
+我的健康保險是透過 Expatrio Value Package 一起申請的。除了辦簽證要準備保險證明，學校註冊時也要確認投保狀態。
+我那年 ASH Berlin 把健保確認、繳交學期費和提交 Learning Agreement 的期限都訂在 8 月 15 日，所以這三件事我就記在一起了。
 ## 德國長期簽證
-辦簽證時，護照還用得到嗎？
+我怎麼申請德國學生簽證
 German National Visa
-辦簽證的那段時間，我剛好還有一趟旅行，所以特別寫信詢問能不能暫時取回護照。要是出發前還有其他出國計畫，記得把那幾天也一起排進辦簽證的時間表。
+我在 2025 年申請交換學生簽證時，先整理好護照、入學許可、財力證明和保險證明等文件，再到德國外交部的線上簽證系統（Auslandsportal）填寫資料、上傳文件。
+等線上審查完成，我就用信裡的連結預約時間，帶著文件到德國在台協會送件、繳費，接著等簽證結果。
+我那時剛好還有一趟旅行，特別寫信詢問能不能暫時取回護照。如果出發前也有出國計畫，記得把需要用到護照的日子一起算進去！
+[德國長期簽證申請教學 ↗](https://www.willstudy.tw/visa-deu-02/)
 ## 購買機票
 從機場到宿舍，時間夠嗎？
 Flying to Berlin
