@@ -123,6 +123,17 @@
 #prepBody .packing-grid li::marker{color:#bf5c38}
 #exchange #prepBody .packing-grid+p{border-left:4px solid #ffcb56;padding-left:14px}
 @media(max-width:740px){#prepBody .packing-grid{grid-template-columns:1fr;gap:14px}#prepBody .packing-grid section{padding:16px}}
+</style><style>
+#exchange.cards-open>h2{display:none}
+#exchange.cards-open #ex-article{background:transparent;padding:0;max-width:1260px;margin:auto;text-align:center;color:#fff9eb;animation:none}
+#exchange.cards-open #ex-article>button{display:block;background:none;border:0;color:inherit;padding:8px 0}
+#exchange.cards-open #ex-article>h2{color:inherit;text-align:center;font-size:clamp(34px,5vw,52px);margin:12px 0 0}
+#exchange.cards-open #ex-article>small{display:block;font-weight:700;color:#ffcb56;font-size:21px;margin:4px auto 32px}
+#exchange .note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+#exchange .note-tile{background:#fff9eb;color:#493528;border:2px solid #493528;box-shadow:3px 4px #493528;border-radius:20px;padding:clamp(18px,2vw,30px);min-width:0;box-sizing:border-box;min-height:0}
+#exchange .note-tile h3{display:inline-block;background:#ffcb56;color:#493528;padding:5px 20px;font-size:22px;line-height:1.5;border-radius:30px;margin:0 auto 8px}
+#exchange .note-tile p{font-size:17px;text-align:left;line-height:1.85;margin:14px 0 0;overflow-wrap:anywhere;color:#493528}
+@media(max-width:920px){#exchange .note-grid{grid-template-columns:1fr;max-width:620px;margin:auto;gap:22px}#exchange .note-tile p{font-size:16px}}
 </style></head>
 <body>
 
@@ -328,7 +339,21 @@ function preparation(back,h){
  show(selected);
  }).catch(()=>body.textContent='文章暫時無法載入，請重新整理。');
 }
-let active=-1;function draw(){article.closest('#exchange').classList.toggle('prep',active===0);const en=typeof lang!=="undefined"&&lang==="en";index.replaceChildren();notes.forEach((n,i)=>{const b=document.createElement("button");b.className="ex-note";b.style.setProperty("--tab",n[5]);b.innerHTML="<span>0"+(i+1)+"</span><strong>"+n[en?1:0]+"</strong><small>"+n[en?3:2]+"</small><i>"+n[4]+"</i>";b.onclick=()=>open(i);index.append(b);});index.hidden=active!==-1;article.hidden=active===-1;if(active!==-1){const n=notes[active];article.replaceChildren();const back=document.createElement("button");back.textContent=en?"← Index":"← 返回目錄";back.onclick=()=>open(-1);const h=document.createElement("h2");h.textContent=n[en?1:0];if(active===0){h.textContent='行前準備';preparation(back,h);return}const p=document.createElement("p");p.textContent=n[en?3:2];const pending=document.createElement("p");pending.textContent=en?"Notes coming soon.":"筆記整理中，敬請期待！";article.append(back,h,p,pending);const id=["preparation","housing","germany","study","expenses","departure","reflection"][active];fetch("exchange/"+id+".md").then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>{if(!pending.isConnected)return;pending.replaceChildren();for(const line of s.split(/\r?\n/)){if(!line.trim())continue;const m=line.match(/^(#{1,6})\s+(.*)$/);const el=document.createElement(m?"h3":"div");el.textContent=m?m[2]:line;el.style.margin="0.7em 0";pending.append(el);}}).catch(()=>{});}}function open(i){selected=0;active=i;draw();document.getElementById("exchange").scrollIntoView();if(i!==-1){article.style.animation="none";void article.offsetWidth;article.style.animation="";}}document.getElementById("lang").addEventListener("click",()=>queueMicrotask(draw));draw();})();
+let active=-1;function draw(){const tiled=active>=1&&active<=5;article.closest('#exchange').classList.toggle('cards-open',tiled);article.closest('#exchange').classList.toggle('prep',active===0);const en=typeof lang!=="undefined"&&lang==="en";index.replaceChildren();notes.forEach((n,i)=>{const b=document.createElement("button");b.className="ex-note";b.style.setProperty("--tab",n[5]);b.innerHTML="<span>0"+(i+1)+"</span><strong>"+n[en?1:0]+"</strong><small>"+n[en?3:2]+"</small><i>"+n[4]+"</i>";b.onclick=()=>open(i);index.append(b);});index.hidden=active!==-1;article.hidden=active===-1;if(active!==-1){const n=notes[active];article.replaceChildren();const back=document.createElement("button");back.textContent=en?"← Index":"← 返回目錄";back.onclick=()=>open(-1);const h=document.createElement("h2");h.textContent=n[en?1:0];if(active===0){h.textContent='行前準備';preparation(back,h);return}const p=document.createElement("p");p.textContent=n[en?3:2];const pending=document.createElement(tiled?'div':'p');pending.textContent=en?"Notes coming soon.":"筆記整理中，敬請期待！";if(tiled){const subtitle=document.createElement('small');subtitle.textContent=n[en?0:1];article.append(back,h,subtitle,pending)}else article.append(back,h,p,pending);const id=["preparation","housing","germany","study","expenses","departure","reflection"][active];fetch("exchange/"+id+".md",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>{if(!pending.isConnected)return;pending.replaceChildren();
+if(tiled){
+ pending.className='note-grid';
+ let tile;
+ for(const line of s.split(/\r?\n/)){
+   if(!line.trim())continue;
+   const heading=line.match(/^##\s+(.+)$/);
+   if(heading||!tile){tile=document.createElement('div');tile.className='note-tile';pending.append(tile)}
+   const node=document.createElement(heading?'h3':'p');
+   node.textContent=heading?heading[1]:line;
+   tile.append(node);
+ }
+ return;
+}
+for(const line of s.split(/\r?\n/)){if(!line.trim())continue;const m=line.match(/^(#{1,6})\s+(.*)$/);const el=document.createElement(m?"h3":"div");el.textContent=m?m[2]:line;el.style.margin="0.7em 0";pending.append(el);}}).catch(()=>{});}}function open(i){selected=0;active=i;draw();document.getElementById("exchange").scrollIntoView();if(i!==-1){article.style.animation="none";void article.offsetWidth;article.style.animation="";}}document.getElementById("lang").addEventListener("click",()=>queueMicrotask(draw));draw();})();
 </script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="assets/js/travel.js?v=5"></script><script src="assets/js/mobile.js?v=1"></script><script src="assets/js/rain.js?v=6"></script><style>
 #pinmap{width:100%;aspect-ratio:1440/865;min-height:320px;background:#fff6e2;border-radius:22px;isolation:isolate;overflow:hidden;position:relative}
 #berlin-paper{pointer-events:auto;user-select:none}
