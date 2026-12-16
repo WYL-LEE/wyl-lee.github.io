@@ -86,7 +86,23 @@
 @media(min-width:761px){main{max-width:1600px;width:94%;box-sizing:border-box;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}#home .home-layout{gap:clamp(24px,3vw,54px)}#home #bigname{font-size:clamp(3rem,6.5vw,8rem)}#home .sub{font-size:clamp(1.15rem,1.6vw,1.65rem)}#home .quick a{font-size:1.2rem;min-height:56px}#home .hint{font-size:1.1rem}header .logo{font-size:clamp(1.4rem,2vw,2rem)}}
 @media(max-width:760px){#home #bigname{font-size:clamp(2rem,8.5vw,4rem)}}
 </style><style>#home .flip .hint{font-size:.75rem;padding:2px 9px;line-height:1.4}</style><link rel="stylesheet" href="assets/css/photo.css?v=10">
-</head>
+<style>
+#exchange.prep>h2{display:none}
+#exchange.prep #ex-article{max-width:940px;margin:auto;background:transparent;padding:0;text-align:center;animation:none;color:#fff9eb}
+#exchange.prep #ex-article>button{display:block;color:inherit;background:none;border:0}
+#exchange.prep #ex-article h2{font-size:clamp(34px,5vw,54px);margin:12px auto 0;color:inherit;text-align:center}
+#exchange.prep #ex-article small{display:block;color:#ffcb56;font-size:20px;margin:4px auto 10px}
+#prepBody{margin:26px auto;background:#fff9eb;color:#493528;border:2px solid;border-radius:24px;padding:clamp(14px,4vw,42px);box-shadow:3px 4px #493528;line-height:1.8}
+#prepBody nav{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 0 24px;border-bottom:1px solid #ddcdb3}
+#exchange #prepBody button,#prepBody a{font-size:clamp(13px,1.5vw,16px);border:none;background:#f6ead4;border-radius:30px;padding:8px 3px;color:#493528;font-weight:bold}
+#exchange #prepBody button:is(:hover,[aria-pressed=true]),#prepBody a{background:#ffcb56}
+#prepBody a{display:inline-block;padding:7px 18px;margin:10px 5px;text-decoration:none;border:1px solid}
+#prepBody h3{font-size:clamp(22px,3vw,30px);margin:24px auto 0;line-height:1.4}
+#prepBody strong{color:#ac4727}
+#exchange #prepBody p,#prepBody h4{max-width:36em;text-align:left;margin:1em auto;font-size:clamp(16px,1.7vw,19px);line-height:1.9;color:#493528}
+#prepBody h4{margin-bottom:-.7em}
+@media(max-width:720px){#prepBody nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
+</style></head>
 <body>
 
 <div id="flower" aria-hidden="true">
@@ -247,7 +263,35 @@ document.getElementById("lang").addEventListener("click",()=>{renderDetail();doc
 })();
 </script>
 <script>
-(function(){const notes=[["行前準備","Before departure","申請、簽證、文件、行李","Application, visa, documents, packing","✈","#ff9b3d"],["住宿生活","Housing","學生宿舍、租屋、搬家","Dorms, renting, moving","⌂","#ffe14d"],["德國生存指南","Living in Germany","銀行、保險、地址登記、交通","Banking, insurance, registration, transport","🚋","#aac738"],["交換學習","Studying abroad","ASH Berlin、選課、德文課","ASH Berlin, courses, German classes","📚","#5cc8ff"],["生活開銷","Living costs","房租、伙食、日常消費","Rent, food, daily expenses","€","#5df2c0"],["交換結束","Before leaving","退租、退保、離境手續","Moving out, insurance, departure","✈","#3886c7"],["交換心得","Reflections","交換生活、經驗與反思","Exchange life and reflections","♡","#e98b9c"]];const index=document.getElementById("ex-index"),article=document.getElementById("ex-article");let active=-1;function draw(){const en=typeof lang!=="undefined"&&lang==="en";index.replaceChildren();notes.forEach((n,i)=>{const b=document.createElement("button");b.className="ex-note";b.style.setProperty("--tab",n[5]);b.innerHTML="<span>0"+(i+1)+"</span><strong>"+n[en?1:0]+"</strong><small>"+n[en?3:2]+"</small><i>"+n[4]+"</i>";b.onclick=()=>open(i);index.append(b);});index.hidden=active!==-1;article.hidden=active===-1;if(active!==-1){const n=notes[active];article.replaceChildren();const back=document.createElement("button");back.textContent=en?"← Index":"← 返回目錄";back.onclick=()=>open(-1);const h=document.createElement("h2");h.textContent=n[en?1:0];const p=document.createElement("p");p.textContent=n[en?3:2];const pending=document.createElement("p");pending.textContent=en?"Notes coming soon.":"筆記整理中，敬請期待！";article.append(back,h,p,pending);const id=["preparation","housing","germany","study","expenses","departure","reflection"][active];fetch("exchange/"+id+".md").then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>{if(!pending.isConnected)return;pending.replaceChildren();for(const line of s.split(/\r?\n/)){if(!line.trim())continue;const m=line.match(/^(#{1,6})\s+(.*)$/);const el=document.createElement(m?"h3":"div");el.textContent=m?m[2]:line;el.style.margin="0.7em 0";pending.append(el);}}).catch(()=>{});}}function open(i){active=i;draw();if(i!==-1){article.style.animation="none";void article.offsetWidth;article.style.animation="";}}document.getElementById("lang").addEventListener("click",()=>queueMicrotask(draw));draw();})();
+(function(){const notes=[["行前準備","Before departure","申請、簽證、文件、行李","Application, visa, documents, packing","✈","#ff9b3d"],["住宿生活","Housing","學生宿舍、租屋、搬家","Dorms, renting, moving","⌂","#ffe14d"],["德國生存指南","Living in Germany","銀行、保險、地址登記、交通","Banking, insurance, registration, transport","🚋","#aac738"],["交換學習","Studying abroad","ASH Berlin、選課、德文課","ASH Berlin, courses, German classes","📚","#5cc8ff"],["生活開銷","Living costs","房租、伙食、日常消費","Rent, food, daily expenses","€","#5df2c0"],["交換結束","Before leaving","退租、退保、離境手續","Moving out, insurance, departure","✈","#3886c7"],["交換心得","Reflections","交換生活、經驗與反思","Exchange life and reflections","♡","#e98b9c"]];const index=document.getElementById("ex-index"),article=document.getElementById("ex-article");let selected=0;
+function preparation(back,h){
+ article.replaceChildren(back,h);
+ const sub=document.createElement('small'),body=document.createElement('div');
+ sub.textContent='Before departure';
+ body.id='prepBody';body.textContent='讀取中…';
+ article.append(sub,'2025 — 2026　 /　 德國・柏林',body);
+ fetch('exchange/preparation.md',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(raw=>{
+ const sections=raw.trim().split(/^## /m).slice(1).map(s=>s.trim().split(/\r?\n/));
+ const nav=document.createElement('nav'),copy=document.createElement('div');
+ copy.setAttribute('aria-live','polite');
+ body.replaceChildren('文章目錄',nav,copy);
+ function show(i){
+ selected=i;
+ Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ copy.replaceChildren();
+ sections[i].slice(1).forEach((line,j)=>{
+ const link=line.match(/^\[(.+)\]\((https:\/\/.+)\)$/);
+ const el=document.createElement(j===0?'h3':j===1?'strong':link?'a':line.startsWith('### ')?'h4':'p');
+ el.textContent=link?link[1]:line.replace(/^### /,'');
+ if(link){el.href=link[2];el.target='_blank';el.rel='noopener noreferrer'}
+ copy.append(el);
+ });
+ }
+ sections.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' '+name;b.onclick=()=>show(i);nav.append(b)});
+ show(selected);
+ }).catch(()=>body.textContent='文章暫時無法載入，請重新整理。');
+}
+let active=-1;function draw(){article.closest('#exchange').classList.toggle('prep',active===0);const en=typeof lang!=="undefined"&&lang==="en";index.replaceChildren();notes.forEach((n,i)=>{const b=document.createElement("button");b.className="ex-note";b.style.setProperty("--tab",n[5]);b.innerHTML="<span>0"+(i+1)+"</span><strong>"+n[en?1:0]+"</strong><small>"+n[en?3:2]+"</small><i>"+n[4]+"</i>";b.onclick=()=>open(i);index.append(b);});index.hidden=active!==-1;article.hidden=active===-1;if(active!==-1){const n=notes[active];article.replaceChildren();const back=document.createElement("button");back.textContent=en?"← Index":"← 返回目錄";back.onclick=()=>open(-1);const h=document.createElement("h2");h.textContent=n[en?1:0];if(active===0){h.textContent='行前準備';preparation(back,h);return}const p=document.createElement("p");p.textContent=n[en?3:2];const pending=document.createElement("p");pending.textContent=en?"Notes coming soon.":"筆記整理中，敬請期待！";article.append(back,h,p,pending);const id=["preparation","housing","germany","study","expenses","departure","reflection"][active];fetch("exchange/"+id+".md").then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>{if(!pending.isConnected)return;pending.replaceChildren();for(const line of s.split(/\r?\n/)){if(!line.trim())continue;const m=line.match(/^(#{1,6})\s+(.*)$/);const el=document.createElement(m?"h3":"div");el.textContent=m?m[2]:line;el.style.margin="0.7em 0";pending.append(el);}}).catch(()=>{});}}function open(i){selected=0;active=i;draw();document.getElementById("exchange").scrollIntoView();if(i!==-1){article.style.animation="none";void article.offsetWidth;article.style.animation="";}}document.getElementById("lang").addEventListener("click",()=>queueMicrotask(draw));draw();})();
 </script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="assets/js/travel.js?v=5"></script><script src="assets/js/mobile.js?v=1"></script><script src="assets/js/rain.js?v=6"></script><style>
 #pinmap{width:100%;aspect-ratio:1440/865;min-height:320px;background:#fff6e2;border-radius:22px;isolation:isolate;overflow:hidden;position:relative}
 #berlin-paper{pointer-events:auto;user-select:none}
