@@ -1,98 +1,28 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/css/style.css"><style>article{max-width:820px;margin:auto;padding:2rem 1rem}#body{background:#fff9eb;padding:1.5rem;border-radius:20px}#body img{max-width:100%;height:auto}#body p{margin:1rem 0}#body h3{font-size:1.6rem;margin:1rem 0}a{color:#fff9eb}</style><link rel="stylesheet" href="../assets/css/mobile.css?v=1">
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅行</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Huninn&family=Noto+Sans+TC:wght@400;700;900&display=swap">
-<style>
-.diary{padding:clamp(18px,5vw,54px) 16px 60px;overflow-wrap:anywhere}
-.diary h2{display:block;font-size:clamp(2rem,7.6vw,3.8rem);line-height:1.26;margin:18px 0 10px;text-wrap:balance}
-.diary a{display:inline-flex;align-items:center;min-height:44px;padding:5px 15px;background:#fff9eb;color:var(--ink);border-radius:28px;font-weight:700;text-decoration:none}
-.diary a:is(:hover,:focus-visible){background:var(--y)}
-.diary nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
-.diary small{font-size:1rem;font-weight:700;color:#111;background:#fff9eb;border-radius:14px;padding:4px 12px;display:inline-block}
-.diary #body{background:none;padding:0}
-.diary #body h3{font-family:"Huninn",sans-serif;font-weight:400;scroll-margin-top:20px;color:#fff9eb;font-size:clamp(1.55rem,5vw,2rem);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;margin:26px 0 8px}
-.diary section{background:#fff9eb;padding:clamp(15px,4vw,26px);border-radius:20px}
-.diary h4{display:flex;align-items:baseline;gap:10px;font-size:clamp(1rem,4.6vw,1.18rem);line-height:1.55;text-wrap:pretty}
-.diary time{flex:none;background:var(--y);padding:2px 9px;border-radius:20px;font-size:.96rem;font-variant-numeric:tabular-nums}
-.diary h4:not(:first-child){border-top:1px dashed #c7ab89;padding-top:18px;margin-top:18px}
-.diary #body p{margin:8px 0 0;padding:0;line-height:1.85;text-wrap:pretty}
-.diary #body p:first-child{margin:0}
-.diary #body p a{display:inline;color:#88330f;background:transparent;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.diary #body p a:hover{background:var(--y)}
-</style>
-<article><a href="../#trip">← 返回旅行</a><h2 id="title"></h2><div id="body"></div></article>
-<script>
-(async()=>{
-  const id=new URLSearchParams(location.search).get("post")||"";
-  if(id==="poznan-gdansk"){location.replace("poznan-gdansk.html"+location.hash);return;}
-  if(!/^[a-z0-9-]+$/.test(id))return;
-  const body=document.getElementById("body");
-  function node(tag,text){
-    const el=document.createElement(tag);
-    el.textContent=text;
-    return el;
-  }
-  try{
-    const list=await (await fetch("index.json?v=diary3",{cache:"no-cache"})).json();
-    const item=list.find(x=>x.id===id);
-    document.getElementById("title").textContent=item?.zh||id;
-    document.title=item?.zh||id;
-    const r=await fetch(id+".md",{cache:"no-cache"});
-    if(!r.ok)throw Error();
-    const lines=(await r.text()).split(/\r?\n/);
-    const diary=item?.layout==="diary";
-    let container=body, nav;
-    if(diary){
-      body.parentElement.classList.add("diary");
-      nav=document.createElement("nav");
-      nav.setAttribute("aria-label","文章段落");
-      body.before(node("small",item.start.replaceAll("-",".")+" – "+item.end.replaceAll("-",".")),nav);
-    }
-    for(const line of lines){
-      if(!line.trim())continue;
-      const h=line.match(/^#+\s+(.*)$/),im=line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-      const day=diary&&line.match(/^(\d\d\/\d\d)｜(.+)$/);
-      if(diary&&h){
-        const heading=node("h3",h[1]);
-        heading.id="part-"+(nav.children.length+1);
-        const jump=node("a",h[1]);
-        jump.href="#"+heading.id;
-        nav.append(jump);
-        container=document.createElement("section");
-        container.setAttribute("aria-labelledby",heading.id);
-        body.append(heading,container);
-      }else if(day){
-        const heading=document.createElement("h4");
-        heading.append(node("time",day[1]),node("span",day[2]));
-        container.append(heading);
-      }else if(im){
-        const u=new URL(im[2],location.href);
-        if(!["http:","https:"].includes(u.protocol))continue;
-        const img=document.createElement("img");
-        img.src=u.href;
-        img.alt=im[1];
-        container.append(img);
-       }else if(diary&&line.includes("](https://maps.app.goo.gl/")){
-        const p=document.createElement("p");
-        let start=0;
-        for(const m of line.matchAll(/\[([^\]]+)\]\((https:\/\/maps\.app\.goo\.gl\/[\w-]+)\)/g)){
-          const a=node("a",m[1]);
-          a.href=m[2];
-          a.target="_blank";
-          a.rel="noopener noreferrer";
-          p.append(line.slice(start,m.index),a);
-          start=m.index+m[0].length;
-        }
-        p.append(line.slice(start));
-        container.append(p);
-      }else container.append(node(h?"h3":"p",h?h[1]:line));
-    }
-    if(diary){
-      if(nav.children.length<2)nav.remove();
-      const back=node("a","← 返回旅行");
-      back.href="../#trip";
-      back.style.marginTop="24px";
-      body.after(back);
-    }
-    if(diary&&location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }catch{body.textContent="文章暫時無法載入。";}
-})();
-</script><script src="../assets/js/mobile.js?v=1"></script></html>
+<link rel="stylesheet" href="../assets/css/journal.css?v=1">
+<script defer src="../assets/js/journal.js?v=1"></script>
+</head>
+<body>
+<main>
+<div class="bar"><a href="../#trip">← 旅行</a><button id="menu" aria-label="開啟選單" aria-haspopup="dialog"><img src="../images/decor/draw-1.png" alt=""></button></div>
+<h1></h1>
+<div class="dates"></div>
+<nav aria-label="旅行分類" hidden></nav>
+<div id="pages"><p>載入中…</p></div>
+<footer><a href="../#trip">← 返回旅行</a><a href="#top">回頂端 ↑</a></footer>
+</main>
+<dialog id="links" aria-label="網站選單"><form method="dialog"><button aria-label="關閉選單">×</button></form>
+<a href="../#home">首頁</a><a href="../#berlin">柏林</a><a href="../#photo">攝影</a><a href="../#trip">旅行</a><a href="../#art">插圖</a><a href="../#exchange">交換筆記</a>
+</dialog>
+<dialog id="viewer" aria-label="放大照片">
+<button class="close" aria-label="關閉照片">×</button>
+<img alt="">
+<div class="controls"><button aria-label="上一張">←</button><span aria-live="polite"></span><button aria-label="下一張">→</button></div>
+</dialog>
+</body></html>

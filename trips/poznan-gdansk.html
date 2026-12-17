@@ -1,54 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>波茲南與格但斯克三天兩夜</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Huninn&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=cream-caption-3">
-<style>
-.post{max-width:820px;margin:0 auto;padding:6rem 1.2rem 4rem}
-.post h2{font-size:clamp(2.6rem,9vw,4.2rem)}
-.post h3{font-family:"Caveat Brush","Huninn",cursive;font-weight:400;font-size:2.2rem;color:#FFF9EB;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;margin:2rem 0 .3rem}
-.meta{font-weight:700;margin-bottom:.8rem}
-.jump a{background:#FFF9EB;border-radius:999px;padding:.15rem .9rem;text-decoration:none;font-weight:700;margin-right:.4rem;display:inline-block}
-.jump a:hover{background:var(--y)}
-.post p{font-size:1.05rem;background:#FFF9EB;border-radius:20px;padding:1rem 1.2rem}
-.swipe{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:14px 0 8px;padding-bottom:10px}
-.swipe figure{flex:none;margin:0;scroll-snap-align:start;transition:transform .25s}
-.swipe figure:hover{transform:translateY(-6px) scale(1.03)}
-.swipe img{height:300px;width:auto;max-width:none;display:block;border-radius:16px}
-.swipe figcaption{font-size:.9rem;font-weight:700;line-height:1.5;margin-top:6px;width:0;min-width:100%}
-.timeline details{margin:12px 0}
-.timeline summary{cursor:pointer;color:#fff9eb;padding:8px 0}
-.timeline summary span{margin-left:.6rem}
-</style>
-<link rel="stylesheet" href="../assets/css/mobile.css?v=1"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Huninn&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../assets/css/journal.css?v=1">
+<script defer src="../assets/js/journal.js?v=1"></script>
+</head>
 <body>
-
-<div id="flower" aria-hidden="true"></div>
-<header>
-<a class="logo" href="../#home" id="logo"></a>
-<button id="burger" aria-label="menu" aria-expanded="false"><i></i><i></i><i></i></button>
-</header>
-<div id="menu">
-<a href="../#home" data-t="home"></a>
-<a href="../#about" data-t="about"></a>
-<a href="../#berlin" data-t="berlin"></a>
-<a href="../#photo" data-t="photo"></a>
-<a href="../#trip" data-t="trip"></a>
-<a href="../#art" data-t="art"></a>
-<a href="../#exchange" data-t="exchange"></a>
-</div>
-
-<article class="post">
-<h2>波茲南與格但斯克三天兩夜</h2>
-<p class="meta">波蘭 ・ 2025/12/02 – 12/04</p>
-<p class="jump" style="background:none;padding:0"><a href="../#trip">← 旅行</a><a href="#spots">景點</a><a href="#food">豪食</a><a href="#snaps">隨手記</a></p>
-
-<h3 id="spots">景點</h3>
-<div class="timeline">
+<main>
+<div class="bar"><a href="../#trip">← 旅行</a><button id="menu" aria-label="開啟選單" aria-haspopup="dialog"><img src="../images/decor/draw-1.png" alt=""></button></div>
+<h1></h1>
+<div class="dates"></div>
+<nav aria-label="旅行分類" hidden></nav>
+<div id="pages"><p>載入中…</p></div>
+<footer><a href="../#trip">← 返回旅行</a><a href="#top">回頂端 ↑</a></footer>
+</main>
+<dialog id="links" aria-label="網站選單"><form method="dialog"><button aria-label="關閉選單">×</button></form>
+<a href="../#home">首頁</a><a href="../#berlin">柏林</a><a href="../#photo">攝影</a><a href="../#trip">旅行</a><a href="../#art">插圖</a><a href="../#exchange">交換筆記</a>
+</dialog>
+<dialog id="viewer" aria-label="放大照片">
+<button class="close" aria-label="關閉照片">×</button>
+<img alt="">
+<div class="controls"><button aria-label="上一張">←</button><span aria-live="polite"></span><button aria-label="下一張">→</button></div>
+</dialog>
+<template id="source" data-id="poznan-gdansk">
+<div class="story"><div class="timeline">
 <details class="day" open><summary><b>Day 1</b><span>12/02｜波茲南 Poznań</span></summary>
 <p>早上還在上德文課，下午就出發去波蘭了！搭下午 3 點 35 分的車，抵達波茲南的時候已經晚上 7 點了。</p>
 </details>
@@ -63,8 +41,8 @@
 <details class="day"><summary><b>Day 3</b><span>12/04｜回柏林</span></summary>
 <p>早上搭 9 點 05 分的車回柏林，結束了這趟三天兩夜的波蘭小旅行。</p>
 </details>
-</div>
-<div class="swipe" tabindex="0" aria-label="景點照片">
+</div></div>
+<div data-album="spots">
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland7.JPG" alt="格但斯克車站的紅磚鐘樓"><figcaption>格但斯克車站的紅磚鐘樓</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland10.JPG" alt="教堂高塔下的波蘭國旗"><figcaption>教堂高塔下的波蘭國旗</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland13.JPG" alt="琥珀街的石板路"><figcaption>琥珀街的石板路</figcaption></figure>
@@ -75,16 +53,12 @@
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland17.JPG" alt="亮燈的聖誕樹"><figcaption>亮燈的聖誕樹</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland20.JPG" alt="入夜後，整排房子的燈光映在河面上"><figcaption>入夜後，整排房子的燈光映在河面上</figcaption></figure>
 </div>
-
-<h3 id="food">豪食</h3>
-<div class="swipe" tabindex="0" aria-label="豪食照片">
+<div data-album="food">
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland8.JPG" alt="這趟吃到的波蘭餃子（Pierogi），好好吃！"><figcaption>這趟吃到的波蘭餃子（Pierogi），好好吃！</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland1.JPG" alt="下午在咖啡廳吃的蛋糕"><figcaption>下午在咖啡廳吃的蛋糕</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland21.JPG" alt="外帶的點心和湯"><figcaption>外帶的點心和湯</figcaption></figure>
 </div>
-
-<h3 id="snaps">隨手記</h3>
-<div class="swipe" tabindex="0" aria-label="隨手記照片">
+<div data-album="snaps">
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland9.JPG" alt="紅磚牆轉角的小店"><figcaption>紅磚牆轉角的小店</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland11.JPG" alt="街燈上也繞了聖誕花圈"><figcaption>街燈上也繞了聖誕花圈</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland12.JPG" alt="低頭看，腳下有一艘帆船！"><figcaption>低頭看，腳下有一艘帆船！</figcaption></figure>
@@ -95,8 +69,5 @@
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland5.JPG" alt="夜裡的指路牌"><figcaption>夜裡的指路牌</figcaption></figure>
 <figure><img loading="lazy" decoding="async" src="../images/trip/poznan-gdansk/poland6.JPG" alt="月台上等車的身影"><figcaption>月台上等車的身影</figcaption></figure>
 </div>
-</article>
-<script src="../assets/js/data.js?v=23a4603e"></script>
-<script src="../assets/js/post.js"></script>
-<script src="../assets/js/mobile.js?v=1"></script></body>
-</html>
+</template>
+</body></html>
