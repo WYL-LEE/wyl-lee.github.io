@@ -15,3 +15,25 @@
 
 ## 12/04｜回柏林
 早上搭 9 點 05 分的車回柏林，結束了這趟三天兩夜的波蘭小旅行。
+
+## 旅行照片
+
+![波茲南與格但斯克旅行照片 1](../images/trip/poznan-gdansk/poland1.JPG)
+
+![波茲南與格但斯克旅行照片 2](../images/trip/poznan-gdansk/poland2.JPG)
+
+![波茲南與格但斯克旅行照片 3](../images/trip/poznan-gdansk/poland3.JPG)
+
+![波茲南與格但斯克旅行照片 4](../images/trip/poznan-gdansk/poland4.JPG)
+
+![波茲南與格但斯克旅行照片 5](../images/trip/poznan-gdansk/poland5.JPG)
+
+![波茲南與格但斯克旅行照片 6](../images/trip/poznan-gdansk/poland6.JPG)
+
+![波茲南與格但斯克旅行照片 7](../images/trip/poznan-gdansk/poland7.JPG)
+
+![波茲南與格但斯克旅行照片 8](../images/trip/poznan-gdansk/poland8.JPG)
+
+![波茲南與格但斯克旅行照片 9](../images/trip/poznan-gdansk/poland9.JPG)
+
+![波茲南與格但斯克旅行照片 10](../images/trip/poznan-gdansk/poland10.JPG)
