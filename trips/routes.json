@@ -189,6 +189,26 @@
         "name": "Berlin",
         "lat": 52.52,
         "lng": 13.405
+      },
+      {
+        "name": "Genève",
+        "lat": 46.204,
+        "lng": 6.143
+      },
+      {
+        "name": "Zermatt",
+        "lat": 46.02,
+        "lng": 7.749
+      },
+      {
+        "name": "Paris",
+        "lat": 48.857,
+        "lng": 2.352
+      },
+      {
+        "name": "London",
+        "lat": 51.507,
+        "lng": -0.128
       }
     ],
     "origin": {
@@ -252,6 +272,16 @@
         "name": "Berlin",
         "lat": 52.52,
         "lng": 13.405
+      },
+      {
+        "name": "Vienna",
+        "lat": 48.208,
+        "lng": 16.373
+      },
+      {
+        "name": "Bratislava",
+        "lat": 48.148,
+        "lng": 17.108
       }
     ],
     "origin": {
@@ -383,6 +413,41 @@
         "name": "Berlin",
         "lat": 52.52,
         "lng": 13.405
+      },
+      {
+        "name": "Roma",
+        "lat": 41.903,
+        "lng": 12.496
+      },
+      {
+        "name": "Vaticano",
+        "lat": 41.903,
+        "lng": 12.453
+      },
+      {
+        "name": "Firenze",
+        "lat": 43.77,
+        "lng": 11.255
+      },
+      {
+        "name": "Pisa",
+        "lat": 43.716,
+        "lng": 10.401
+      },
+      {
+        "name": "Cinque Terre",
+        "lat": 44.126,
+        "lng": 9.71
+      },
+      {
+        "name": "Venezia",
+        "lat": 45.44,
+        "lng": 12.316
+      },
+      {
+        "name": "Milano",
+        "lat": 45.464,
+        "lng": 9.19
       }
     ],
     "origin": {
@@ -461,6 +526,36 @@
         "name": "Berlin",
         "lat": 52.52,
         "lng": 13.405
+      },
+      {
+        "name": "Madrid",
+        "lat": 40.417,
+        "lng": -3.704
+      },
+      {
+        "name": "Segovia",
+        "lat": 40.943,
+        "lng": -4.118
+      },
+      {
+        "name": "València",
+        "lat": 39.47,
+        "lng": -0.376
+      },
+      {
+        "name": "Toledo",
+        "lat": 39.863,
+        "lng": -4.027
+      },
+      {
+        "name": "Sevilla",
+        "lat": 37.389,
+        "lng": -5.984
+      },
+      {
+        "name": "Barcelona",
+        "lat": 41.387,
+        "lng": 2.169
       }
     ],
     "origin": {
@@ -501,8 +596,43 @@
       },
       {
         "name": "Copenhagen",
-        "lat": 55.6761,
-        "lng": 12.5683
+        "lat": 55.676,
+        "lng": 12.568
+      },
+      {
+        "name": "Bergen",
+        "lat": 60.392,
+        "lng": 5.324
+      },
+      {
+        "name": "Voss",
+        "lat": 60.629,
+        "lng": 6.419
+      },
+      {
+        "name": "Gudvangen",
+        "lat": 60.88,
+        "lng": 6.84
+      },
+      {
+        "name": "Flåm",
+        "lat": 60.863,
+        "lng": 7.115
+      },
+      {
+        "name": "Myrdal",
+        "lat": 60.735,
+        "lng": 7.122
+      },
+      {
+        "name": "Oslo",
+        "lat": 59.914,
+        "lng": 10.752
+      },
+      {
+        "name": "Stockholm",
+        "lat": 59.329,
+        "lng": 18.069
       }
     ],
     "origin": {
@@ -522,13 +652,18 @@
       },
       {
         "name": "Wrocław",
-        "lat": 51.1079,
-        "lng": 17.0385
+        "lat": 51.108,
+        "lng": 17.038
       },
       {
         "name": "Kraków",
-        "lat": 50.0647,
+        "lat": 50.065,
         "lng": 19.945
+      },
+      {
+        "name": "Wieliczka",
+        "lat": 49.983,
+        "lng": 20.055
       }
     ],
     "origin": {
@@ -545,6 +680,61 @@
         "name": "Berlin",
         "lat": 52.52,
         "lng": 13.405
+      },
+      {
+        "name": "Amsterdam",
+        "lat": 52.37,
+        "lng": 4.895
+      },
+      {
+        "name": "Edam",
+        "lat": 52.513,
+        "lng": 5.048
+      },
+      {
+        "name": "Zaandam",
+        "lat": 52.439,
+        "lng": 4.827
+      },
+      {
+        "name": "Gouda",
+        "lat": 52.011,
+        "lng": 4.71
+      },
+      {
+        "name": "Rotterdam",
+        "lat": 51.924,
+        "lng": 4.478
+      },
+      {
+        "name": "Kinderdijk",
+        "lat": 51.884,
+        "lng": 4.636
+      },
+      {
+        "name": "Bruxelles",
+        "lat": 50.847,
+        "lng": 4.352
+      },
+      {
+        "name": "Gent",
+        "lat": 51.054,
+        "lng": 3.718
+      },
+      {
+        "name": "Brugge",
+        "lat": 51.209,
+        "lng": 3.225
+      },
+      {
+        "name": "Luxembourg",
+        "lat": 49.612,
+        "lng": 6.131
+      },
+      {
+        "name": "Trier",
+        "lat": 49.75,
+        "lng": 6.637
       },
       {
         "name": "Heidelberg",

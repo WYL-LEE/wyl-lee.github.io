@@ -104,7 +104,8 @@
     "tag": "2025-12",
     "src": "images/trip/cover/new-year.jpg",
     "href": "trips/article.html?post=new-year",
-    "category": "travel"
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "austria-munich",
@@ -137,7 +138,8 @@
     "tag": "2026-02",
     "src": "images/trip/cover/austria-slovakia.jpg",
     "href": "trips/article.html?post=austria-slovakia",
-    "category": "travel"
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "germany-carnival",
@@ -170,7 +172,8 @@
     "tag": "2026-03",
     "src": "images/trip/cover/north-germany.jpg",
     "href": "trips/article.html?post=north-germany",
-    "category": "travel"
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "ireland",
@@ -198,12 +201,13 @@
     "id": "italy",
     "start": "2026-04-09",
     "end": "2026-04-18",
-    "zh": "義大利",
-    "en": "Italy",
+    "zh": "義大利與梵蒂岡",
+    "en": "Italy & Vatican City",
     "tag": "2026-04",
     "src": "images/trip/cover/italy.jpg",
     "href": "trips/article.html?post=italy",
-    "category": "travel"
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "south-france",
@@ -236,7 +240,8 @@
     "tag": "2026-05",
     "src": "images/trip/cover/spain.jpg",
     "href": "trips/article.html?post=spain",
-    "category": "travel"
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "potsdam",
@@ -258,7 +263,8 @@
     "tag": "2026-06",
     "src": "images/trip/cover/nordic.jpg",
     "href": "trips/article.html?post=nordic",
-    "category": "travel"
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "poland",
@@ -269,7 +275,8 @@
     "tag": "2026-07",
     "src": "images/trip/cover/poland.jpg",
     "href": "trips/article.html?post=poland",
-    "category": "travel"
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "benelux",
@@ -280,7 +287,8 @@
     "tag": "2026-07",
     "src": "images/trip/cover/benelux.jpg",
     "href": "trips/article.html?post=benelux",
-    "category": "travel"
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "saxon-switzerland",
