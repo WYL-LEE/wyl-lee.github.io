@@ -227,6 +227,21 @@
         "lng": -0.1278
       },
       {
+        "name": "Salzburg",
+        "lat": 47.8,
+        "lng": 13.045
+      },
+      {
+        "name": "Bad Ischl",
+        "lat": 47.712,
+        "lng": 13.62
+      },
+      {
+        "name": "Hallstatt",
+        "lat": 47.562,
+        "lng": 13.649
+      },
+      {
         "name": "Munich",
         "lat": 48.1351,
         "lng": 11.582
