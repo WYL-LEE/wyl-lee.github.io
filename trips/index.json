@@ -103,20 +103,21 @@
     "en": "New Year in Switzerland, France & UK",
     "tag": "2025-12",
     "src": "images/trip/cover/new-year.jpg",
-    "href": "trips/article.html?post=new-year",
+    "href": "trips/article.html?post=new-year&v=2",
     "category": "travel",
     "layout": "diary"
   },
   {
     "id": "austria-munich",
     "start": "2026-01-02",
-    "end": "2026-01-06",
-    "zh": "奧地利與慕尼黑",
-    "en": "Austria & Munich",
+    "end": "2026-01-08",
+    "zh": "奧地利、慕尼黑與柏林",
+    "en": "Austria, Munich & Berlin",
     "tag": "2026-01",
     "src": "images/trip/cover/austria-munich.jpg",
-    "href": "trips/article.html?post=austria-munich",
-    "category": "travel"
+    "href": "trips/article.html?post=austria-munich&v=2",
+    "category": "travel",
+    "layout": "diary"
   },
   {
     "id": "portugal",
@@ -137,7 +138,7 @@
     "en": "Austria & Slovakia",
     "tag": "2026-02",
     "src": "images/trip/cover/austria-slovakia.jpg",
-    "href": "trips/article.html?post=austria-slovakia",
+    "href": "trips/article.html?post=austria-slovakia&v=2",
     "category": "travel",
     "layout": "diary"
   },
@@ -171,7 +172,7 @@
     "en": "Hanover, Celle, Bremen & Hamburg",
     "tag": "2026-03",
     "src": "images/trip/cover/north-germany.jpg",
-    "href": "trips/article.html?post=north-germany",
+    "href": "trips/article.html?post=north-germany&v=2",
     "category": "travel",
     "layout": "diary"
   },
@@ -205,7 +206,7 @@
     "en": "Italy & Vatican City",
     "tag": "2026-04",
     "src": "images/trip/cover/italy.jpg",
-    "href": "trips/article.html?post=italy",
+    "href": "trips/article.html?post=italy&v=2",
     "category": "travel",
     "layout": "diary"
   },
@@ -239,7 +240,7 @@
     "en": "Spain",
     "tag": "2026-05",
     "src": "images/trip/cover/spain.jpg",
-    "href": "trips/article.html?post=spain",
+    "href": "trips/article.html?post=spain&v=2",
     "category": "travel",
     "layout": "diary"
   },
@@ -262,7 +263,7 @@
     "en": "Copenhagen, Norway & Sweden",
     "tag": "2026-06",
     "src": "images/trip/cover/nordic.jpg",
-    "href": "trips/article.html?post=nordic",
+    "href": "trips/article.html?post=nordic&v=2",
     "category": "travel",
     "layout": "diary"
   },
@@ -274,7 +275,7 @@
     "en": "Wrocław & Kraków",
     "tag": "2026-07",
     "src": "images/trip/cover/poland.jpg",
-    "href": "trips/article.html?post=poland",
+    "href": "trips/article.html?post=poland&v=2",
     "category": "travel",
     "layout": "diary"
   },
@@ -286,7 +287,7 @@
     "en": "Benelux & Heidelberg",
     "tag": "2026-07",
     "src": "images/trip/cover/benelux.jpg",
-    "href": "trips/article.html?post=benelux",
+    "href": "trips/article.html?post=benelux&v=2",
     "category": "travel",
     "layout": "diary"
   },

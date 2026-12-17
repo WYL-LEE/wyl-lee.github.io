@@ -230,6 +230,21 @@
         "name": "Munich",
         "lat": 48.1351,
         "lng": 11.582
+      },
+      {
+        "name": "Füssen",
+        "lat": 47.57,
+        "lng": 10.7
+      },
+      {
+        "name": "Neuschwanstein",
+        "lat": 47.5576,
+        "lng": 10.7498
+      },
+      {
+        "name": "Berlin",
+        "lat": 52.52,
+        "lng": 13.405
       }
     ],
     "origin": {

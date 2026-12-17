@@ -14,6 +14,8 @@
 .diary h4:not(:first-child){border-top:1px dashed #c7ab89;padding-top:18px;margin-top:18px}
 .diary #body p{margin:8px 0 0;padding:0;line-height:1.85}
 .diary #body p:first-child{margin:0}
+.diary #body p a{display:inline;color:#88330f;background:transparent;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.diary #body p a:hover{background:var(--y)}
 </style>
 <article><a href="../#trip">← 返回旅行</a><h2 id="title"></h2><div id="body"></div></article>
 <script>
@@ -28,8 +30,8 @@
     return el;
   }
   try{
-    const list=await (await fetch("index.json")).json();
-    const item=list.find(x=>x.href==="trips/article.html?post="+id);
+    const list=await (await fetch("index.json?v=walk",{cache:"no-cache"})).json();
+    const item=list.find(x=>x.id===id);
     document.getElementById("title").textContent=item?.zh||id;
     document.title=item?.zh||id;
     const r=await fetch(id+".md");
@@ -67,6 +69,19 @@
         img.src=u.href;
         img.alt=im[1];
         container.append(img);
+       }else if(diary&&line.includes("](https://maps.app.goo.gl/")){
+        const p=document.createElement("p");
+        let start=0;
+        for(const m of line.matchAll(/\[([^\]]+)\]\((https:\/\/maps\.app\.goo\.gl\/[\w-]+(?:\?g_st=ic)?)\)/g)){
+          const a=node("a",m[1]);
+          a.href=m[2];
+          a.target="_blank";
+          a.rel="noopener noreferrer";
+          p.append(line.slice(start,m.index),a);
+          start=m.index+m[0].length;
+        }
+        p.append(line.slice(start));
+        container.append(p);
       }else container.append(node(h?"h3":"p",h?h[1]:line));
     }
     if(diary&&nav.children.length<2)nav.remove();
