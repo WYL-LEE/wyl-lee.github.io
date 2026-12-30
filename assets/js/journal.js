@@ -163,6 +163,10 @@ async function init(){
   }
   const [zh,en]=titles[id]||[item.zh,item.en]
   document.title=item.zh
+  const canonical=document.createElement('link')
+  canonical.rel='canonical'
+  canonical.href=new URL('../'+item.href.replace(/[?&]v=\d+$/,''),location.href).href
+  document.head.append(canonical)
   $('h1').append(zh,node('em',en))
   $('.dates').textContent=[item.start,item.end].filter(Boolean).map(d=>d.replaceAll('-','.')).join(' — ')
   pages.replaceChildren()
